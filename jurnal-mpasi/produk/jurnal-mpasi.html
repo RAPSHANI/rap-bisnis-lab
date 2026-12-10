@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f28c6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jurnal MPASI">
+<title>Jurnal MPASI Anti-GTM</title>
+<style>
+:root{
+  --bg:#fff8f3; --card:#ffffff; --ink:#3b2f2a; --muted:#8a7a72; --line:#f0e4dc;
+  --pri:#f28c6b; --pri-d:#d96f4f; --pri-l:#ffe7dd;
+  --ok:#4caf7d; --ok-l:#e3f5ea; --warn:#f2b43c; --warn-l:#fff3d6; --bad:#e25d5d; --bad-l:#fde6e6;
+  --blue:#5b8def; --blue-l:#e6eefc; --rad:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:560px;margin:0 auto;padding:0 14px 96px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 10px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--pri);display:grid;place-items:center;font-size:20px;color:#fff;flex:none}
+.top h1{font-size:16px;margin:0}
+.top .sub{font-size:12px;color:var(--muted)}
+.child-switch{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{background:var(--card);border-radius:var(--rad);padding:16px;margin:0 0 12px;box-shadow:0 1px 3px rgba(80,40,20,.06);border:1px solid var(--line)}
+.card h2{font-size:15px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 8px}
+.muted{color:var(--muted);font-size:13px}
+.small{font-size:12px}
+.row{display:flex;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--pri-l);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11px;color:var(--muted)}
+.hero{background:linear-gradient(135deg,#f28c6b,#f7b267);color:#fff;border:none}
+.hero .muted{color:rgba(255,255,255,.85)}
+.hero h2{font-size:20px;margin:0 0 4px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:var(--pri-l);color:var(--pri-d);margin:2px 4px 2px 0}
+.pill.ok{background:var(--ok-l);color:#2e7d55}.pill.warn{background:var(--warn-l);color:#9a6a00}.pill.bad{background:var(--bad-l);color:#b33a3a}.pill.blue{background:var(--blue-l);color:#3b64b8}
+.btn{border:none;background:var(--pri);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600;cursor:pointer;width:100%}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:#fff;color:var(--pri-d);border:1.5px solid var(--pri)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px dashed var(--line)}
+.btn.danger{background:var(--bad)}
+.btn.sm{padding:8px 12px;font-size:13px;width:auto}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=date],input[type=number],input[type=time],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)}
+textarea{min-height:64px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;user-select:none}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip.on.ok{background:var(--ok);border-color:var(--ok)}
+.chip.on.bad{background:var(--bad);border-color:var(--bad)}
+.chip.on.warn{background:var(--warn);border-color:var(--warn);color:#3b2f2a}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom .in{display:flex;max-width:560px;width:100%}
+nav.bottom button{flex:1;border:none;background:none;padding:8px 2px 10px;font-size:11px;color:var(--muted);cursor:pointer}
+nav.bottom button i{display:block;font-style:normal;font-size:20px;line-height:1.2}
+nav.bottom button.on{color:var(--pri-d);font-weight:700}
+.page{display:none}.page.on{display:block}
+.list-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.list-item:last-child{border-bottom:none}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.food{border:1.5px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;background:#fff;cursor:pointer;position:relative;min-height:56px}
+.food .e{font-size:18px;display:block}
+.food.tried{border-color:var(--blue);background:var(--blue-l)}
+.food.like{border-color:var(--ok);background:var(--ok-l)}
+.food.dislike{border-color:var(--warn);background:var(--warn-l)}
+.food.reaction{border-color:var(--bad);background:var(--bad-l)}
+.food .al{position:absolute;top:3px;right:5px;font-size:10px;color:var(--bad);font-weight:700}
+.food .age{position:absolute;top:3px;left:5px;font-size:9px;color:var(--muted)}
+.food.locked{opacity:.45}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:var(--ok);border-radius:99px}
+.banner{border-radius:12px;padding:12px;margin-bottom:12px;font-size:13px}
+.banner.warn{background:var(--warn-l);border:1px solid #f5d98f}
+.banner.bad{background:var(--bad-l);border:1px solid #f3b9b9}
+.banner.ok{background:var(--ok-l);border:1px solid #b6e3c8}
+.banner.info{background:var(--blue-l);border:1px solid #c5d6f8}
+.day-head{font-weight:700;font-size:13px;margin:14px 0 4px;color:var(--pri-d)}
+.menu-day{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.menu-day b{color:var(--pri-d)}
+.menu-day .m{font-size:13px;margin:4px 0}
+.new{font-size:10px;background:var(--warn);color:#3b2f2a;border-radius:6px;padding:1px 5px;margin-left:3px}
+.modal{position:fixed;inset:0;background:rgba(40,20,10,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:20px 20px 0 0;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:18px 16px 28px}
+.sheet h2{margin-top:0;font-size:16px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}
+.svgwrap{width:100%;overflow:hidden}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}
+.legend span:before{content:"";display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle;background:currentColor}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#3b2f2a;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.empty{text-align:center;padding:24px 10px;color:var(--muted)}
+.empty .e{font-size:40px}
+.menu-link{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.menu-link:last-child{border-bottom:none}
+.menu-link .e{font-size:22px;width:32px;text-align:center}
+.menu-link .x{flex:1}
+.menu-link .x b{display:block;font-size:14px}
+.menu-link .x span{font-size:12px;color:var(--muted)}
+#report{display:none}
+@media print{
+  body{background:#fff}
+  .app>*:not(#report),nav.bottom,header.top,.toast,.modal{display:none!important}
+  #report{display:block!important;font-size:12px}
+  #report .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="logo">🥣</div>
+    <div><h1>Jurnal MPASI</h1><div class="sub" id="topSub">Catat, pahami, atasi GTM</div></div>
+    <button class="child-switch" id="childSwitch" onclick="openChildPicker()">+ Tambah anak</button>
+  </header>
+
+  <!-- ONBOARDING -->
+  <section class="page" id="p-onboard">
+    <div class="card hero">
+      <h2>Selamat datang, Bunda 👋</h2>
+      <div class="muted">Isi data si kecil dulu. Semua data tersimpan di HP ini saja, tidak dikirim ke mana pun.</div>
+    </div>
+    <div class="card">
+      <h2>Data si kecil</h2>
+      <label class="f">Nama panggilan</label>
+      <input type="text" id="ob-name" placeholder="contoh: Alya">
+      <label class="f">Tanggal lahir</label>
+      <input type="date" id="ob-dob">
+      <label class="f">Jenis kelamin (untuk grafik berat badan)</label>
+      <div class="chips" id="ob-sex">
+        <span class="chip" data-v="P">Perempuan</span><span class="chip" data-v="L">Laki-laki</span>
+      </div>
+      <label class="f">Berat badan terakhir (kg, opsional)</label>
+      <input type="number" step="0.01" inputmode="decimal" id="ob-w" placeholder="contoh: 7.4">
+      <div style="height:14px"></div>
+      <button class="btn" onclick="saveOnboard()">Mulai Jurnal</button>
+      <p class="muted small" style="margin-top:12px">Sudah punya file cadangan? <a href="#" onclick="document.getElementById('restoreFile').click();return false">Pulihkan dari cadangan</a></p>
+    </div>
+  </section>
+
+  <!-- BERANDA -->
+  <section class="page" id="p-home"></section>
+
+  <!-- CATAT -->
+  <section class="page" id="p-log">
+    <div class="card">
+      <h2>Catat makan</h2>
+      <div class="grid2">
+        <div><label class="f">Tanggal</label><input type="date" id="lg-date"></div>
+        <div><label class="f">Jam</label><input type="time" id="lg-time"></div>
+      </div>
+      <label class="f">Waktu makan</label>
+      <div class="chips" id="lg-slot">
+        <span class="chip" data-v="pagi">Pagi</span><span class="chip" data-v="snack1">Selingan pagi</span><span class="chip" data-v="siang">Siang</span><span class="chip" data-v="snack2">Selingan sore</span><span class="chip" data-v="malam">Malam</span>
+      </div>
+      <label class="f">Nama menu</label>
+      <input type="text" id="lg-menu" placeholder="contoh: Bubur hati ayam wortel">
+      <label class="f">Bahan yang dipakai (ketuk untuk pilih)</label>
+      <input type="text" id="lg-search" placeholder="🔍 cari bahan… (contoh: hati, labu)" oninput="renderLogFoods()">
+      <div class="chips" id="lg-picked" style="margin:8px 0"></div>
+      <div class="chips" id="lg-foods" style="max-height:170px;overflow:auto;padding:4px 0"></div>
+      <label class="f">Habis berapa?</label>
+      <div class="chips" id="lg-portion">
+        <span class="chip" data-v="0">Tidak mau sama sekali</span><span class="chip" data-v="25">¼ porsi</span><span class="chip" data-v="50">½ porsi</span><span class="chip" data-v="75">¾ porsi</span><span class="chip" data-v="100">Habis</span>
+      </div>
+      <label class="f">Reaksi si kecil</label>
+      <div class="chips" id="lg-reaction">
+        <span class="chip" data-v="lahap" data-c="ok">😋 Lahap</span><span class="chip" data-v="biasa">🙂 Biasa</span><span class="chip" data-v="pilih" data-c="warn">🤨 Pilih-pilih</span><span class="chip" data-v="gtm" data-c="bad">😣 GTM / menolak</span>
+      </div>
+      <label class="f">Ada gejala setelah makan? (kosongkan jika tidak ada)</label>
+      <div class="chips" id="lg-sym">
+        <span class="chip" data-v="ruam" data-c="bad">Ruam/bentol</span><span class="chip" data-v="gatal" data-c="bad">Gatal</span><span class="chip" data-v="bengkak" data-c="bad">Bengkak bibir/mata</span><span class="chip" data-v="muntah" data-c="bad">Muntah</span><span class="chip" data-v="diare" data-c="bad">Diare</span><span class="chip" data-v="sembelit" data-c="warn">Sembelit</span><span class="chip" data-v="kembung" data-c="warn">Kembung/rewel</span>
+      </div>
+      <label class="f">Catatan (opsional)</label>
+      <textarea id="lg-note" placeholder="contoh: makan sambil digendong, tekstur agak kasar"></textarea>
+      <div style="height:12px"></div>
+      <button class="btn" id="lg-save" onclick="saveMeal()">Simpan catatan</button>
+      <button class="btn ghost" id="lg-cancel" style="margin-top:8px;display:none" onclick="resetLogForm()">Batal edit</button>
+    </div>
+    <div class="card">
+      <div class="row"><h2 style="margin:0">Riwayat makan</h2><span class="muted small" style="margin-left:auto" id="lg-count"></span></div>
+      <div id="lg-history"></div>
+    </div>
+  </section>
+
+  <!-- BAHAN -->
+  <section class="page" id="p-foods">
+    <div class="card">
+      <h2>Tantangan 100 Bahan Pertama</h2>
+      <div class="row" style="margin-bottom:8px"><b id="fd-count" style="font-size:22px">0</b><span class="muted">/ <span id="fd-total">100</span> bahan sudah dicoba</span></div>
+      <div class="progress"><div id="fd-bar" style="width:0%"></div></div>
+      <div id="fd-allergen" style="margin-top:12px"></div>
+      <div class="legend" style="margin-top:10px">
+        <span style="color:#c9bdb6">belum</span><span style="color:var(--blue)">sudah dicoba</span><span style="color:var(--ok)">suka</span><span style="color:var(--warn)">kurang suka</span><span style="color:var(--bad)">ada reaksi</span>
+      </div>
+      <p class="muted small" style="margin:8px 0 0">Status terisi otomatis dari catatan makan. Ketuk bahan untuk lihat detail atau ubah manual. <b style="color:var(--bad)">A</b> = alergen umum, angka kecil = usia minimal (bulan).</p>
+    </div>
+    <div class="card">
+      <input type="text" id="fd-search" placeholder="🔍 cari bahan…" oninput="renderFoods()">
+      <div class="chips" id="fd-filter" style="margin-top:10px">
+        <span class="chip on" data-v="all">Semua</span><span class="chip" data-v="none">Belum dicoba</span><span class="chip" data-v="like">Suka</span><span class="chip" data-v="dislike">Kurang suka</span><span class="chip" data-v="reaction">Reaksi</span>
+      </div>
+      <div id="fd-groups"></div>
+    </div>
+  </section>
+
+  <!-- TUMBUH -->
+  <section class="page" id="p-growth">
+    <div class="card">
+      <h2>Grafik berat badan</h2>
+      <div class="svgwrap" id="gr-chart"></div>
+      <div class="legend"><span style="color:var(--pri-d)">BB si kecil</span><span style="color:#7cbf98">median WHO</span><span style="color:#e8a0a0">batas bawah (−2 SD)</span></div>
+      <div id="gr-insight" style="margin-top:10px"></div>
+      <p class="muted small">Garis acuan adalah perkiraan dari standar pertumbuhan WHO (BB menurut umur, 0–24 bulan). Grafik ini alat bantu catatan, bukan alat diagnosis. Hasil pengukuran posyandu/dokter tetap jadi acuan utama.</p>
+    </div>
+    <div class="card">
+      <h2>Tambah pengukuran</h2>
+      <div class="grid2">
+        <div><label class="f">Tanggal</label><input type="date" id="gr-date"></div>
+        <div><label class="f">Berat (kg)</label><input type="number" step="0.01" inputmode="decimal" id="gr-w" placeholder="7.85"></div>
+      </div>
+      <label class="f">Panjang/tinggi (cm, opsional)</label>
+      <input type="number" step="0.1" inputmode="decimal" id="gr-h" placeholder="68.5">
+      <div style="height:12px"></div>
+      <button class="btn" onclick="saveGrowth()">Simpan pengukuran</button>
+    </div>
+    <div class="card">
+      <h2>Riwayat pengukuran</h2>
+      <div id="gr-list"></div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="page" id="p-menu">
+    <div class="card">
+      <h2>Menu 7 hari otomatis</h2>
+      <p class="muted" style="margin-top:0">Disusun dari bahan yang <b>sudah aman dicoba</b> si kecil, sesuai usia, dengan lemak tambahan di tiap makan utama. Bahan bertanda <span class="new">BARU</span> adalah saran bahan baru untuk dikenalkan (satu per 3 hari).</p>
+      <div class="chips" id="mn-opt" style="margin-bottom:10px">
+        <span class="chip on" data-v="mix">Seimbang</span><span class="chip" data-v="bb">Fokus BB naik</span>
+      </div>
+      <div class="grid2"><button class="btn" onclick="genMenu(true)">🔄 Acak ulang</button><button class="btn sec" onclick="printMenu()">🖨️ Cetak / simpan PDF</button></div>
+    </div>
+    <div id="mn-out"></div>
+  </section>
+
+  <!-- LAINNYA -->
+  <section class="page" id="p-more">
+    <div class="card">
+      <div class="menu-link" onclick="showSub('guide')"><div class="e">📏</div><div class="x"><b>Panduan tekstur & porsi per usia</b><span>Apa yang pas untuk usia si kecil sekarang</span></div><div>›</div></div>
+      <div class="menu-link" onclick="showSub('gtm')"><div class="e">🧩</div><div class="x"><b>Detektif GTM</b><span>Cari pola kenapa si kecil menolak makan</span></div><div>›</div></div>
+      <div class="menu-link" onclick="openReport()"><div class="e">🩺</div><div class="x"><b>Laporan untuk dokter</b><span>Ringkasan siap cetak / PDF saat kontrol</span></div><div>›</div></div>
+      <div class="menu-link" onclick="showSub('children')"><div class="e">👶</div><div class="x"><b>Profil anak</b><span>Ubah data atau tambah anak</span></div><div>›</div></div>
+      <div class="menu-link" onclick="showSub('backup')"><div class="e">💾</div><div class="x"><b>Cadangan data</b><span>Simpan & pulihkan data (penting!)</span></div><div>›</div></div>
+      <div class="menu-link" onclick="showSub('help')"><div class="e">📖</div><div class="x"><b>Cara pakai</b><span>Panduan singkat & catatan penting</span></div><div>›</div></div>
+    </div>
+    <div id="more-sub"></div>
+  </section>
+
+  <div id="report"></div>
+</div>
+
+<nav class="bottom" id="nav"><div class="in">
+  <button data-p="home" class="on"><i>🏠</i>Beranda</button>
+  <button data-p="log"><i>✍️</i>Catat</button>
+  <button data-p="foods"><i>🥕</i>Bahan</button>
+  <button data-p="growth"><i>📈</i>BB</button>
+  <button data-p="menu"><i>🍽️</i>Menu</button>
+  <button data-p="more"><i>☰</i>Lainnya</button>
+</div></nav>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreBackup(this)">
+
+<script>
+/* ===================== DATA BAHAN ===================== */
+// [id, nama, kategori, emoji, usiaMinBulan, alergen(grup) ]
+const FOODS_RAW = [
+ // Karbohidrat
+ ['beras','Beras putih','karbo','🍚',6],['berasmerah','Beras merah','karbo','🍚',6],['kentang','Kentang','karbo','🥔',6],
+ ['ubioranye','Ubi oranye','karbo','🍠',6],['ubiungu','Ubi ungu','karbo','🍠',6],['singkong','Singkong','karbo','🌿',6],
+ ['jagung','Jagung manis','karbo','🌽',6],['oat','Oat','karbo','🥣',6,'gandum'],['pasta','Pasta / makaroni','karbo','🍝',8,'gandum'],
+ ['roti','Roti tawar','karbo','🍞',8,'gandum'],['bihun','Bihun','karbo','🍜',8],['talas','Talas','karbo','🌿',6],
+ // Protein hewani
+ ['hatiayam','Hati ayam','hewani','🍗',6],['ayamkampung','Ayam kampung','hewani','🐔',6],['dadaayam','Daging ayam','hewani','🍗',6],
+ ['sapi','Daging sapi','hewani','🥩',6],['hatisapi','Hati sapi','hewani','🥩',6],['kambing','Daging kambing','hewani','🥩',7],
+ ['bebek','Daging bebek','hewani','🦆',7],['telur','Telur ayam','hewani','🥚',6,'telur'],['puyuh','Telur puyuh','hewani','🥚',6,'telur'],
+ ['salmon','Ikan salmon','hewani','🐟',6,'ikan'],['kembung','Ikan kembung','hewani','🐟',6,'ikan'],['tuna','Ikan tuna','hewani','🐟',6,'ikan'],
+ ['nila','Ikan nila','hewani','🐟',6,'ikan'],['gabus','Ikan gabus','hewani','🐟',6,'ikan'],['dori','Ikan dori','hewani','🐟',6,'ikan'],
+ ['lele','Ikan lele','hewani','🐟',6,'ikan'],['udang','Udang','hewani','🦐',7,'seafood'],['kepiting','Kepiting','hewani','🦀',9,'seafood'],
+ ['cumi','Cumi','hewani','🦑',9,'seafood'],['kerang','Kerang','hewani','🐚',9,'seafood'],
+ // Protein nabati
+ ['tahu','Tahu','nabati','⬜',6,'kedelai'],['tempe','Tempe','nabati','🟫',6,'kedelai'],['edamame','Edamame','nabati','🫛',7,'kedelai'],
+ ['kacangmerah','Kacang merah','nabati','🫘',7],['kacanghijau','Kacang hijau','nabati','🫘',6],['kacangpolong','Kacang polong','nabati','🫛',6],
+ ['lentil','Lentil','nabati','🫘',7],['selaikacang','Selai kacang tanah (tipis)','nabati','🥜',6,'kacang'],
+ // Sayur
+ ['wortel','Wortel','sayur','🥕',6],['labu','Labu kuning','sayur','🎃',6],['brokoli','Brokoli','sayur','🥦',6],
+ ['bayam','Bayam','sayur','🥬',6],['kangkung','Kangkung','sayur','🥬',7],['buncis','Buncis','sayur','🫛',6],
+ ['labusiam','Labu siam','sayur','🥒',6],['tomat','Tomat','sayur','🍅',6],['zucchini','Zucchini','sayur','🥒',6],
+ ['kembangkol','Kembang kol','sayur','🥦',6],['sawi','Sawi hijau','sayur','🥬',7],['pakcoy','Pakcoy','sayur','🥬',6],
+ ['kacangpanjang','Kacang panjang','sayur','🫛',7],['terong','Terong','sayur','🍆',7],['paprika','Paprika','sayur','🫑',7],
+ ['timun','Timun','sayur','🥒',7],['kol','Kol / kubis','sayur','🥬',8],['kelor','Daun kelor','sayur','🌿',6],
+ ['bit','Bit','sayur','🟣',6],['jamur','Jamur','sayur','🍄',8],['labuair','Labu air','sayur','🥒',6],['katuk','Daun katuk','sayur','🌿',6],
+ // Buah
+ ['pisang','Pisang','buah','🍌',6],['alpukat','Alpukat','buah','🥑',6],['pepaya','Pepaya','buah','🧡',6],
+ ['apel','Apel','buah','🍎',6],['pir','Pir','buah','🍐',6],['mangga','Mangga','buah','🥭',6],
+ ['semangka','Semangka','buah','🍉',7],['melon','Melon','buah','🍈',7],['jeruk','Jeruk','buah','🍊',8],
+ ['buahnaga','Buah naga','buah','🐉',6],['stroberi','Stroberi','buah','🍓',8],['bluberi','Blueberry','buah','🫐',7],
+ ['kiwi','Kiwi','buah','🥝',9],['jambu','Jambu biji','buah','🍈',7],['sawo','Sawo','buah','🟤',7],
+ ['nanas','Nanas','buah','🍍',9],['anggur','Anggur (dipotong)','buah','🍇',8],['kurma','Kurma','buah','🟤',8],
+ // Lemak & susu
+ ['butter','Butter unsalted','lemak','🧈',6,'susu'],['vco','Minyak kelapa (VCO)','lemak','🥥',6],['evoo','Minyak zaitun (EVOO)','lemak','🫒',6],
+ ['santan','Santan','lemak','🥥',6],['kanola','Minyak kanola','lemak','🛢️',6],['keju','Keju','lemak','🧀',6,'susu'],
+ ['yogurt','Yogurt plain','lemak','🥛',6,'susu'],['susu','Susu sapi (minuman)','lemak','🥛',12,'susu'],['krim','Krim masak','lemak','🥛',8,'susu'],
+ ['kaldu','Kaldu ayam/sapi homemade','lemak','🍲',6],
+ // Bumbu
+ ['bawangputih','Bawang putih','bumbu','🧄',6],['bawangmerah','Bawang merah','bumbu','🧅',6],['daunbawang','Daun bawang','bumbu','🌿',6],
+ ['seledri','Seledri','bumbu','🌿',6],['salam','Daun salam','bumbu','🍃',6],['serai','Serai','bumbu','🌾',6],
+ ['jahe','Jahe','bumbu','🫚',7],['kunyit','Kunyit','bumbu','🟠',7],['kayumanis','Kayu manis','bumbu','🟤',7],['oregano','Oregano / peterseli','bumbu','🌿',7]
+];
+const FOODS = FOODS_RAW.map(f=>({id:f[0],name:f[1],cat:f[2],e:f[3],min:f[4],al:f[5]||null}));
+const FOOD = Object.fromEntries(FOODS.map(f=>[f.id,f]));
+const CATS = {karbo:'Karbohidrat',hewani:'Protein hewani',nabati:'Protein nabati',sayur:'Sayur',buah:'Buah',lemak:'Lemak tambahan & susu',bumbu:'Bumbu & aromatik'};
+const AL_NAMES = {telur:'Telur',susu:'Susu sapi',ikan:'Ikan',seafood:'Seafood (udang, kepiting, cumi, kerang)',kedelai:'Kedelai',kacang:'Kacang tanah',gandum:'Gandum'};
+const SLOTS = {pagi:'Pagi',snack1:'Selingan pagi',siang:'Siang',snack2:'Selingan sore',malam:'Malam'};
+const REACT = {lahap:'😋 Lahap',biasa:'🙂 Biasa',pilih:'🤨 Pilih-pilih',gtm:'😣 GTM'};
+const SYM = {ruam:'Ruam/bentol',gatal:'Gatal',bengkak:'Bengkak',muntah:'Muntah',diare:'Diare',sembelit:'Sembelit',kembung:'Kembung/rewel'};
+const SERIOUS = ['ruam','gatal','bengkak','muntah','diare'];
+
+/* WHO BB menurut umur (kg), perkiraan median & -2SD, bulan 0..24 */
+const WHO = {
+ L:{m:[3.3,4.5,5.6,6.4,7.0,7.5,7.9,8.3,8.6,8.9,9.2,9.4,9.6,9.9,10.1,10.3,10.5,10.7,10.9,11.1,11.3,11.5,11.8,12.0,12.2],
+    s:[2.5,3.4,4.3,5.0,5.6,6.0,6.4,6.7,6.9,7.1,7.4,7.6,7.7,7.9,8.1,8.3,8.4,8.6,8.8,8.9,9.1,9.2,9.4,9.5,9.7]},
+ P:{m:[3.2,4.2,5.1,5.8,6.4,6.9,7.3,7.6,7.9,8.2,8.5,8.7,8.9,9.2,9.4,9.6,9.8,10.0,10.2,10.4,10.6,10.9,11.1,11.3,11.5],
+    s:[2.4,3.2,3.9,4.5,5.0,5.4,5.7,6.0,6.3,6.5,6.7,6.9,7.0,7.2,7.4,7.6,7.7,7.9,8.1,8.2,8.4,8.6,8.7,8.9,9.0]}
+};
+
+/* Panduan per usia (ringkasan umum dari rekomendasi WHO/IDAI) */
+const STAGES = [
+ {from:0,to:6,name:'Belum MPASI',tex:'ASI/susu saja.',freq:'Sesuai kebutuhan bayi.',por:'-',tips:['MPASI umumnya dimulai usia 6 bulan, atau sesuai arahan dokter.','Tanda siap: bisa duduk dengan sedikit bantuan, kontrol kepala baik, tertarik pada makanan.']},
+ {from:6,to:9,name:'Tahap 1 · 6–8 bulan',tex:'Bubur kental / puree halus, lalu bertahap menjadi lumat (disaring → dihaluskan kasar).',freq:'2–3 kali makan utama + 1–2 kali selingan, ASI tetap lanjut.',por:'Mulai 2–3 sendok makan, naik bertahap sampai ± ½ mangkuk (125 ml).',tips:['Konsistensi kental: tidak langsung tumpah saat sendok dimiringkan.','Wajib ada protein hewani setiap hari (hati, daging, ikan, telur).','Tambahkan lemak (butter, santan, minyak) untuk menambah energi.','Kenalkan bahan baru satu per satu, jeda ± 3 hari untuk memantau reaksi.']},
+ {from:9,to:12,name:'Tahap 2 · 9–11 bulan',tex:'Cincang halus → cincang kasar, mulai finger food yang lunak (bisa digenggam).',freq:'3–4 kali makan utama + 1–2 kali selingan.',por:'± ½ – ¾ mangkuk (125–175 ml) per makan.',tips:['Latih mengunyah: tekstur yang terlalu halus terlalu lama bisa memicu GTM.','Beri finger food: potongan wortel kukus, tahu, pisang.','Biarkan anak memegang sendok sendiri walau berantakan.']},
+ {from:12,to:24,name:'Tahap 3 · 12–23 bulan',tex:'Makanan keluarga, dipotong kecil atau dihaluskan bila perlu.',freq:'3–4 kali makan utama + 1–2 kali selingan.',por:'± ¾ – 1 mangkuk (175–250 ml) per makan.',tips:['Garam dan gula boleh dalam jumlah sangat sedikit, hindari makanan olahan.','Susu sapi sebagai minuman boleh mulai 12 bulan.','Makan bersama keluarga membantu anak meniru.']},
+ {from:24,to:999,name:'Di atas 2 tahun',tex:'Makanan keluarga.',freq:'3 kali makan + 2 selingan.',por:'Sesuai nafsu makan.',tips:['Lanjutkan pola makan seimbang dan jadwal makan teratur.']}
+];
+
+/* ===================== STATE ===================== */
+const KEY='jurnalMpasi_v1';
+let S = load();
+function blank(){return {v:1,activeId:null,children:[],meals:[],growth:[],override:{},settings:{lastBackup:null,created:Date.now()}}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v)return Object.assign(blank(),d)}catch(e){}return blank()}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function child(){return S.children.find(c=>c.id===S.activeId)}
+function meals(){return S.meals.filter(m=>m.childId===S.activeId)}
+function growth(){return S.growth.filter(g=>g.childId===S.activeId).sort((a,b)=>a.date.localeCompare(b.date))}
+
+/* ===================== UTIL ===================== */
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function addDays(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+function fmtDate(iso,withDay){const d=new Date(iso+'T00:00:00');return (withDay?HARI[d.getDay()]+', ':'')+d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()}
+function ageMonthsAt(dob,iso){const a=new Date(dob+'T00:00:00'),b=new Date(iso+'T00:00:00');let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;return Math.max(0,m)}
+function ageExact(dob,iso){const m=ageMonthsAt(dob,iso);const a=new Date(dob+'T00:00:00');a.setMonth(a.getMonth()+m);const d=Math.round((new Date(iso+'T00:00:00')-a)/864e5);return {m,d}}
+function ageMonthsFloat(dob,iso){return daysBetween(dob,iso)/30.4375}
+function ageText(c){if(!c)return'';const a=ageExact(c.dob,today());return a.m+' bulan'+(a.d?' '+a.d+' hari':'')}
+function stageFor(m){return STAGES.find(s=>m>=s.from&&m<s.to)||STAGES[STAGES.length-1]}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200)}
+function chipsSingle(id,cb){$(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;[...$(id).children].forEach(x=>{x.classList.remove('on','ok','bad','warn')});c.classList.add('on');if(c.dataset.c)c.classList.add(c.dataset.c);cb&&cb(c.dataset.v)})}
+function chipsMulti(id){$(id).addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;c.classList.toggle('on');if(c.dataset.c)c.classList.toggle(c.dataset.c,c.classList.contains('on'))})}
+function getSingle(id){const c=$(id).querySelector('.chip.on');return c?c.dataset.v:null}
+function setSingle(id,v){[...$(id).children].forEach(x=>{const on=x.dataset.v===String(v);x.classList.toggle('on',on);['ok','bad','warn'].forEach(k=>x.classList.remove(k));if(on&&x.dataset.c)x.classList.add(x.dataset.c)})}
+function getMulti(id){return [...$(id).querySelectorAll('.chip.on')].map(c=>c.dataset.v)}
+function setMulti(id,arr){[...$(id).children].forEach(x=>{const on=arr.includes(x.dataset.v);x.classList.toggle('on',on);if(x.dataset.c)x.classList.toggle(x.dataset.c,on)})}
+
+/* ===================== ANALISIS BAHAN ===================== */
+function foodStats(){
+  const st={};
+  const ms=meals().slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  ms.forEach(m=>{(m.foods||[]).forEach(fid=>{
+    const s=st[fid]||(st[fid]={n:0,good:0,bad:0,sym:0,first:m.date,last:m.date,symList:[]});
+    s.n++;s.last=m.date;
+    if(m.reaction==='lahap'||m.reaction==='biasa')s.good++;
+    if(m.reaction==='gtm'||m.reaction==='pilih'||m.portion==='0')s.bad++;
+    const ser=(m.symptoms||[]).filter(x=>SERIOUS.includes(x));
+    if(ser.length){s.sym++;s.symList.push(m.date+': '+ser.map(x=>SYM[x]).join(', '))}
+  })});
+  return st;
+}
+function foodStatus(fid,st){
+  const ov=(S.override[S.activeId]||{})[fid];
+  if(ov)return ov;
+  const s=st[fid];if(!s)return 'none';
+  if(s.sym)return 'reaction';
+  if(s.n>=2&&s.bad>s.good)return 'dislike';
+  if(s.good>=2&&s.good>=s.bad)return 'like';
+  return 'tried';
+}
+function newFoodWindow(){
+  // bahan baru terakhir dikenalkan
+  const st=foodStats();let last=null;
+  Object.entries(st).forEach(([fid,s])=>{if(!last||s.first>last.first)last={fid,first:s.first}});
+  if(!last)return null;
+  const until=addDays(last.first,3);
+  return {food:FOOD[last.fid],first:last.first,until,active:today()<until};
+}
+
+/* ===================== NAVIGASI ===================== */
+let PAGE='home';
+function go(p){
+  if(!child()&&p!=='onboard'){p='onboard'}
+  PAGE=p;
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+  document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  $('nav').style.display=p==='onboard'?'none':'flex';
+  window.scrollTo(0,0);
+  render();
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.p)});
+
+function render(){
+  const c=child();
+  $('childSwitch').textContent=c?('👶 '+c.name+' ▾'):'+ Tambah anak';
+  $('topSub').textContent=c?('Usia '+ageText(c)):'Catat, pahami, atasi GTM';
+  if(PAGE==='home')renderHome();
+  if(PAGE==='log'){renderLogFoods();renderHistory()}
+  if(PAGE==='foods')renderFoods();
+  if(PAGE==='growth')renderGrowth();
+  if(PAGE==='menu')genMenu(false);
+  if(PAGE==='more')$('more-sub').innerHTML='';
+}
+
+/* ===================== ONBOARD & ANAK ===================== */
+chipsSingle('ob-sex');
+function saveOnboard(){
+  const name=$('ob-name').value.trim(),dob=$('ob-dob').value,sex=getSingle('ob-sex'),w=parseFloat($('ob-w').value);
+  if(!name||!dob||!sex){toast('Isi nama, tanggal lahir, dan jenis kelamin');return}
+  if(dob>today()){toast('Tanggal lahir belum lewat?');return}
+  const c={id:uid(),name,dob,sex,created:Date.now()};
+  S.children.push(c);S.activeId=c.id;
+  if(w>0)S.growth.push({id:uid(),childId:c.id,date:today(),w,h:null});
+  save();$('ob-name').value='';$('ob-dob').value='';$('ob-w').value='';setSingle('ob-sex',null);
+  toast('Jurnal '+name+' siap dipakai');go('home');
+}
+function openChildPicker(){
+  if(!S.children.length){go('onboard');return}
+  let h='<h2>Pilih anak</h2>';
+  S.children.forEach(c=>{h+=`<div class="menu-link" onclick="S.activeId='${c.id}';save();closeModal();go(PAGE==='onboard'?'home':PAGE)"><div class="e">${c.sex==='L'?'👦':'👧'}</div><div class="x"><b>${esc(c.name)}${c.id===S.activeId?' ✓':''}</b><span>${ageText(c)}</span></div></div>`});
+  h+='<div style="height:10px"></div><button class="btn sec" onclick="closeModal();go(\'onboard\')">+ Tambah anak lain</button>';
+  openModal(h);
+}
+function openModal(h){$('sheet').innerHTML=h;$('modal').classList.add('on')}
+function closeModal(){$('modal').classList.remove('on')}
+
+/* ===================== BERANDA ===================== */
+function renderHome(){
+  const c=child();if(!c)return;
+  const m=ageMonthsAt(c.dob,today());const stg=stageFor(m);
+  const ms=meals();const t=today();
+  const todayMeals=ms.filter(x=>x.date===t);
+  const st=foodStats();
+  const tried=FOODS.filter(f=>foodStatus(f.id,st)!=='none').length;
+  const last14=ms.filter(x=>daysBetween(x.date,t)<14);
+  const good=last14.filter(x=>x.reaction==='lahap'||x.reaction==='biasa').length;
+  const gtm=last14.filter(x=>x.reaction==='gtm'||x.portion==='0').length;
+  const rate=last14.length?Math.round(good/last14.length*100):0;
+  const g=growth();const lastG=g[g.length-1];
+  let h='';
+  // banners
+  const lb=S.settings.lastBackup;
+  if(ms.length>=5&&(!lb||Date.now()-lb>7*864e5))h+=`<div class="banner warn">💾 <b>Sudah ${lb?Math.floor((Date.now()-lb)/864e5)+' hari':'lama'} belum backup.</b> Data hanya ada di HP ini. <a href="#" onclick="go('more');showSub('backup');return false">Backup sekarang</a></div>`;
+  const recentSym=ms.filter(x=>daysBetween(x.date,t)<=3&&(x.symptoms||[]).some(s=>SERIOUS.includes(s)));
+  if(recentSym.length)h+=`<div class="banner bad">⚠️ <b>Ada gejala tercatat 3 hari terakhir</b> (${recentSym.map(x=>esc(x.menu||'makan')).slice(0,3).join(', ')}). Hentikan dulu bahan yang dicurigai dan konsultasikan ke dokter bila gejala berat atau berulang. Bengkak bibir/wajah atau sesak napas = segera ke IGD.</div>`;
+  const nw=newFoodWindow();
+  if(nw&&nw.active)h+=`<div class="banner info">⏳ <b>Masa pantau bahan baru:</b> ${nw.food.e} ${esc(nw.food.name)} dikenalkan ${fmtDate(nw.first)}. Tunggu sampai <b>${fmtDate(nw.until)}</b> sebelum mengenalkan bahan baru lain${nw.food.al?' (ini alergen umum, pantau ketat)':''}.</div>`;
+  h+=`<div class="card hero"><div class="muted">${esc(c.name)} · ${ageText(c)}</div><h2>${stg.name}</h2><div style="font-size:13px">${esc(stg.tex)}</div><div style="font-size:13px;margin-top:6px">🍽️ ${esc(stg.freq)}</div><div style="font-size:13px;margin-top:4px">🥄 ${esc(stg.por)}</div></div>`;
+  h+=`<div class="card"><h2>Hari ini · ${fmtDate(t,true)}</h2><div class="grid3">
+    <div class="stat"><b>${todayMeals.length}</b><span>kali makan</span></div>
+    <div class="stat"><b>${todayMeals.filter(x=>x.reaction==='lahap').length}</b><span>lahap</span></div>
+    <div class="stat"><b>${todayMeals.filter(x=>x.reaction==='gtm').length}</b><span>GTM</span></div></div>
+    ${todayMeals.length?'<div style="margin-top:10px">'+todayMeals.map(x=>`<span class="pill ${x.reaction==='lahap'?'ok':x.reaction==='gtm'?'bad':x.reaction==='pilih'?'warn':''}">${SLOTS[x.slot]||''}: ${esc(x.menu||'-')}</span>`).join('')+'</div>':'<p class="muted">Belum ada catatan hari ini.</p>'}
+    <div style="height:10px"></div><button class="btn" onclick="go('log')">✍️ Catat makan sekarang</button></div>`;
+  h+=`<div class="card"><h2>14 hari terakhir</h2><div class="grid3">
+    <div class="stat"><b>${last14.length}</b><span>catatan</span></div>
+    <div class="stat" style="background:${rate>=60?'var(--ok-l)':rate>=40?'var(--warn-l)':'var(--bad-l)'}"><b>${last14.length?rate+'%':'-'}</b><span>makan lancar</span></div>
+    <div class="stat"><b>${gtm}</b><span>GTM/menolak</span></div></div>
+    <h3>Progres 100 bahan</h3><div class="row"><div class="progress" style="flex:1"><div style="width:${tried}%"></div></div><b>${tried}</b></div>
+    ${lastG?`<h3>Berat badan terakhir</h3><div>${lastG.w} kg <span class="muted">· ${fmtDate(lastG.date)}</span></div>`:'<h3>Berat badan</h3><p class="muted">Belum ada data. <a href="#" onclick="go(\'growth\');return false">Tambah</a></p>'}</div>`;
+  // insight singkat
+  const ins=insights();
+  if(ins.liked.length||ins.rejected.length){
+    h+=`<div class="card"><h2>🧩 Pola si kecil</h2>`;
+    if(ins.liked.length)h+=`<div class="muted small">Paling disukai</div><div>${ins.liked.slice(0,5).map(x=>`<span class="pill ok">${x.f.e} ${esc(x.f.name)}</span>`).join('')}</div>`;
+    if(ins.rejected.length)h+=`<div class="muted small" style="margin-top:8px">Sering ditolak</div><div>${ins.rejected.slice(0,5).map(x=>`<span class="pill warn">${x.f.e} ${esc(x.f.name)}</span>`).join('')}</div>`;
+    if(ins.bestSlot)h+=`<div class="muted small" style="margin-top:8px">Paling lahap saat: <b>${SLOTS[ins.bestSlot]}</b></div>`;
+    h+=`<div style="height:8px"></div><button class="btn sec" onclick="go('more');showSub('gtm')">Lihat analisis lengkap</button></div>`;
+  }
+  h+=`<div class="card"><h2>💡 Tips tahap ini</h2>${stg.tips.map(x=>`<div class="list-item"><div class="dot" style="background:var(--pri)"></div><div>${esc(x)}</div></div>`).join('')}</div>`;
+  $('p-home').innerHTML=h;
+}
+
+/* ===================== INSIGHT / DETEKTIF GTM ===================== */
+function insights(){
+  const st=foodStats();const arr=Object.entries(st).filter(([,s])=>s.n>=2).map(([fid,s])=>({f:FOOD[fid],s,good:s.good/s.n,bad:s.bad/s.n})).filter(x=>x.f);
+  const liked=arr.filter(x=>x.good>=.6).sort((a,b)=>b.good-a.good||b.s.n-a.s.n);
+  const rejected=arr.filter(x=>x.bad>=.5).sort((a,b)=>b.bad-a.bad||b.s.n-a.s.n);
+  const ms=meals().filter(x=>daysBetween(x.date,today())<30);
+  const slot={};ms.forEach(m=>{const s=slot[m.slot]||(slot[m.slot]={n:0,g:0});s.n++;if(m.reaction==='lahap'||m.reaction==='biasa')s.g++});
+  let bestSlot=null,best=-1,worstSlot=null,worst=2;
+  Object.entries(slot).forEach(([k,v])=>{if(v.n<3)return;const r=v.g/v.n;if(r>best){best=r;bestSlot=k}if(r<worst){worst=r;worstSlot=k}});
+  return {liked,rejected,bestSlot,worstSlot,slot,ms};
+}
+function renderGtm(){
+  const c=child();const ins=insights();const ms=ins.ms;const m=ageMonthsAt(c.dob,today());
+  let h='<div class="card"><h2>🧩 Detektif GTM (30 hari terakhir)</h2>';
+  if(ms.length<5){h+='<div class="empty"><div class="e">🔍</div>Catat minimal 5–7 hari makan dulu, nanti pola si kecil akan terlihat di sini.</div></div>';return h}
+  const gtm=ms.filter(x=>x.reaction==='gtm'||x.portion==='0');
+  const rate=Math.round(gtm.length/ms.length*100);
+  h+=`<p>Dari <b>${ms.length}</b> catatan, <b>${gtm.length}</b> kali menolak/GTM (<b>${rate}%</b>).</p>`;
+  h+='<h3>Waktu makan</h3><table class="t"><tr><th>Waktu</th><th>Catatan</th><th>Lancar</th></tr>';
+  Object.keys(SLOTS).forEach(k=>{const v=ins.slot[k];if(!v)return;h+=`<tr><td>${SLOTS[k]}</td><td>${v.n}</td><td>${Math.round(v.g/v.n*100)}%</td></tr>`});
+  h+='</table>';
+  if(ins.liked.length)h+=`<h3>Bahan favorit (pakai sebagai "jembatan")</h3>${ins.liked.slice(0,8).map(x=>`<span class="pill ok">${x.f.e} ${esc(x.f.name)} · ${Math.round(x.good*100)}%</span>`).join('')}`;
+  if(ins.rejected.length)h+=`<h3>Bahan yang sering ditolak</h3>${ins.rejected.slice(0,8).map(x=>`<span class="pill warn">${x.f.e} ${esc(x.f.name)} · ${Math.round(x.bad*100)}% ditolak</span>`).join('')}`;
+  // dugaan pola
+  const tips=[];
+  if(ins.worstSlot&&ins.bestSlot&&ins.worstSlot!==ins.bestSlot)tips.push(`Si kecil paling lancar makan saat <b>${SLOTS[ins.bestSlot]}</b> dan paling sering menolak saat <b>${SLOTS[ins.worstSlot]}</b>. Coba taruh menu baru atau bahan yang kurang disukai di waktu ${SLOTS[ins.bestSlot].toLowerCase()}.`);
+  if(m>=9){const recentNotes=ms.map(x=>(x.note||'').toLowerCase()).join(' ');tips.push('Usia '+m+' bulan: cek apakah tekstur sudah naik ke cincang/finger food. Tekstur yang terlalu halus terlalu lama sering membuat anak bosan dan menolak.'+(recentNotes.includes('halus')?' (Catatan Bunda menyebut "halus".)':''))}
+  if(ins.rejected.length&&ins.liked.length)tips.push(`Campurkan bahan yang sering ditolak (${esc(ins.rejected[0].f.name)}) dalam porsi kecil dengan bahan favorit (${esc(ins.liked[0].f.name)}), lalu naikkan porsinya perlahan.`);
+  const sem=ms.filter(x=>(x.symptoms||[]).includes('sembelit')).length;
+  if(sem>=2)tips.push(`Sembelit tercatat ${sem} kali. Perut tidak nyaman sering bikin anak menolak makan. Perhatikan asupan cairan, buah (pepaya, pir, buah naga), dan sayur.`);
+  if(rate>=40)tips.push('Angka menolak cukup tinggi. Terapkan aturan makan responsif: jadwal teratur, maksimal 30 menit per sesi, tanpa gadget/TV, tanpa memaksa, dan jeda camilan/susu 1–2 jam sebelum makan.');
+  tips.push('Bila berat badan tidak naik 2 bulan berturut-turut, atau GTM disertai lemas/demam/BAB tidak normal, segera periksakan ke dokter anak.');
+  h+='<h3>Yang bisa dicoba</h3>'+tips.map(t=>`<div class="list-item"><div class="dot" style="background:var(--pri)"></div><div>${t}</div></div>`).join('');
+  h+='</div>';
+  return h;
+}
+
+/* ===================== CATAT ===================== */
+let pickedFoods=[];let editingId=null;
+chipsSingle('lg-slot');chipsSingle('lg-portion');chipsSingle('lg-reaction');chipsMulti('lg-sym');
+function defaultSlot(){const h=new Date().getHours();return h<9?'pagi':h<11?'snack1':h<14?'siang':h<17?'snack2':'malam'}
+function resetLogForm(){
+  editingId=null;pickedFoods=[];
+  $('lg-date').value=today();$('lg-time').value=nowTime();setSingle('lg-slot',defaultSlot());
+  $('lg-menu').value='';$('lg-search').value='';setSingle('lg-portion',null);setSingle('lg-reaction',null);setMulti('lg-sym',[]);$('lg-note').value='';
+  $('lg-save').textContent='Simpan catatan';$('lg-cancel').style.display='none';
+  renderLogFoods();
+}
+function renderLogFoods(){
+  const c=child();if(!c)return;
+  const q=$('lg-search').value.trim().toLowerCase();
+  const st=foodStats();
+  // urutkan: sering dipakai dulu
+  let list=FOODS.filter(f=>!pickedFoods.includes(f.id)&&(!q||f.name.toLowerCase().includes(q)));
+  list.sort((a,b)=>((st[b.id]||{}).n||0)-((st[a.id]||{}).n||0));
+  if(!q)list=list.slice(0,40);
+  $('lg-foods').innerHTML=list.map(f=>{const s=foodStatus(f.id,st);const isNew=s==='none';return `<span class="chip" onclick="pickFood('${f.id}')">${f.e} ${esc(f.name)}${isNew?' <span class="new">BARU</span>':''}${f.al?' <b style="color:var(--bad)">A</b>':''}</span>`}).join('')||'<span class="muted small">Bahan tidak ditemukan.</span>';
+  $('lg-picked').innerHTML=pickedFoods.map(id=>`<span class="chip on" onclick="unpickFood('${id}')">${FOOD[id].e} ${esc(FOOD[id].name)} ✕</span>`).join('');
+}
+function pickFood(id){
+  const st=foodStats();const f=FOOD[id];
+  if(foodStatus(id,st)==='none'){
+    const nw=newFoodWindow();
+    if(nw&&nw.active&&nw.food.id!==id&&!pickedFoods.some(p=>foodStatus(p,st)==='none'))toast('⏳ Masih masa pantau '+nw.food.name+' sampai '+fmtDate(nw.until));
+    else if(pickedFoods.some(p=>foodStatus(p,st)==='none'))toast('Sebaiknya 1 bahan baru per kali, agar reaksi mudah dilacak');
+    else if(f.al)toast('Alergen umum: beri sedikit dulu di pagi/siang hari');
+  }
+  const c=child();const age=ageMonthsAt(c.dob,$('lg-date').value||today());
+  if(age<f.min)toast(f.name+' umumnya dikenalkan mulai '+f.min+' bulan');
+  pickedFoods.push(id);$('lg-search').value='';renderLogFoods();
+}
+function unpickFood(id){pickedFoods=pickedFoods.filter(x=>x!==id);renderLogFoods()}
+function saveMeal(){
+  const c=child();
+  const m={id:editingId||uid(),childId:c.id,date:$('lg-date').value||today(),time:$('lg-time').value||'',slot:getSingle('lg-slot')||defaultSlot(),
+    menu:$('lg-menu').value.trim(),foods:pickedFoods.slice(),portion:getSingle('lg-portion'),reaction:getSingle('lg-reaction'),symptoms:getMulti('lg-sym'),note:$('lg-note').value.trim()};
+  if(!m.menu&&!m.foods.length){toast('Isi nama menu atau pilih bahan');return}
+  if(!m.reaction){toast('Pilih reaksi si kecil');return}
+  if(!m.menu)m.menu=m.foods.map(f=>FOOD[f].name).join(' + ');
+  if(editingId){const i=S.meals.findIndex(x=>x.id===editingId);S.meals[i]=m}else S.meals.push(m);
+  save();toast(editingId?'Catatan diperbarui':'Tersimpan 👍');
+  if(m.symptoms.some(s=>SERIOUS.includes(s)))setTimeout(()=>openModal(`<h2>⚠️ Gejala tercatat</h2><p>Bahan di menu ini akan ditandai <b>ada reaksi</b>. Hentikan dulu bahan yang dicurigai (terutama bahan yang paling baru dikenalkan).</p><div class="banner bad">Segera ke IGD bila muncul: bengkak bibir/lidah/wajah, sesak atau mengi, muntah berulang, lemas, atau ruam meluas dengan cepat.</div><p class="muted">Untuk gejala ringan, catat terus dan konsultasikan ke dokter anak. Bawa laporan dari menu Lainnya → Laporan untuk dokter.</p><button class="btn" onclick="closeModal()">Mengerti</button>`),400);
+  resetLogForm();renderHistory();
+}
+function editMeal(id){
+  const m=S.meals.find(x=>x.id===id);if(!m)return;editingId=id;
+  $('lg-date').value=m.date;$('lg-time').value=m.time||'';setSingle('lg-slot',m.slot);$('lg-menu').value=m.menu||'';
+  pickedFoods=(m.foods||[]).slice();setSingle('lg-portion',m.portion);setSingle('lg-reaction',m.reaction);setMulti('lg-sym',m.symptoms||[]);$('lg-note').value=m.note||'';
+  $('lg-save').textContent='Simpan perubahan';$('lg-cancel').style.display='block';renderLogFoods();window.scrollTo(0,0);
+}
+function delMeal(id){if(!confirm('Hapus catatan ini?'))return;S.meals=S.meals.filter(x=>x.id!==id);save();renderHistory();toast('Dihapus')}
+let histLimit=20;
+function renderHistory(){
+  const ms=meals().slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  $('lg-count').textContent=ms.length+' catatan';
+  if(!ms.length){$('lg-history').innerHTML='<div class="empty"><div class="e">📝</div>Belum ada catatan. Mulai dari makan berikutnya ya, Bunda.</div>';return}
+  let h='',cur='';
+  ms.slice(0,histLimit).forEach(m=>{
+    if(m.date!==cur){cur=m.date;h+=`<div class="day-head">${fmtDate(m.date,true)}</div>`}
+    const col=m.reaction==='lahap'?'var(--ok)':m.reaction==='gtm'?'var(--bad)':m.reaction==='pilih'?'var(--warn)':'var(--blue)';
+    h+=`<div class="list-item"><div class="dot" style="background:${col}"></div><div style="flex:1"><b>${esc(m.menu)}</b><div class="muted small">${SLOTS[m.slot]||''}${m.time?' · '+m.time:''} · ${REACT[m.reaction]||''}${m.portion!=null?' · '+(m.portion==='100'?'habis':m.portion==='0'?'tidak dimakan':m.portion+'%'):''}</div>
+    ${(m.symptoms||[]).length?`<div>${m.symptoms.map(s=>`<span class="pill ${SERIOUS.includes(s)?'bad':'warn'}">${SYM[s]}</span>`).join('')}</div>`:''}
+    ${m.note?`<div class="muted small">“${esc(m.note)}”</div>`:''}</div>
+    <div><button class="btn ghost sm" onclick="editMeal('${m.id}')">✏️</button> <button class="btn ghost sm" onclick="delMeal('${m.id}')">🗑️</button></div></div>`;
+  });
+  if(ms.length>histLimit)h+=`<button class="btn ghost" onclick="histLimit+=30;renderHistory()">Tampilkan lebih banyak</button>`;
+  $('lg-history').innerHTML=h;
+}
+
+/* ===================== BAHAN ===================== */
+chipsSingle('fd-filter',()=>renderFoods());
+function renderFoods(){
+  const c=child();if(!c)return;const st=foodStats();const age=ageMonthsAt(c.dob,today());
+  const q=$('fd-search').value.trim().toLowerCase();const flt=getSingle('fd-filter')||'all';
+  const tried=FOODS.filter(f=>foodStatus(f.id,st)!=='none').length;
+  $('fd-count').textContent=tried;$('fd-total').textContent=FOODS.length;$('fd-bar').style.width=(tried/FOODS.length*100)+'%';
+  // alergen
+  const groups={};FOODS.filter(f=>f.al).forEach(f=>{(groups[f.al]=groups[f.al]||[]).push(f)});
+  $('fd-allergen').innerHTML='<div class="muted small" style="margin-bottom:4px">Alergen utama sudah dikenalkan:</div>'+Object.entries(groups).map(([g,fs])=>{const s=fs.map(f=>foodStatus(f.id,st));const r=s.includes('reaction');const t=s.some(x=>x!=='none');return `<span class="pill ${r?'bad':t?'ok':''}">${r?'⚠️':t?'✓':'○'} ${AL_NAMES[g].split(' (')[0]}</span>`}).join('');
+  let h='';
+  Object.entries(CATS).forEach(([k,lab])=>{
+    const fs=FOODS.filter(f=>f.cat===k&&(!q||f.name.toLowerCase().includes(q))&&(flt==='all'||foodStatus(f.id,st)===flt||(flt==='none'&&foodStatus(f.id,st)==='none')));
+    if(!fs.length)return;
+    const done=FOODS.filter(f=>f.cat===k&&foodStatus(f.id,st)!=='none').length,all=FOODS.filter(f=>f.cat===k).length;
+    h+=`<h3>${lab} <span class="muted small">${done}/${all}</span></h3><div class="food-grid">`;
+    fs.forEach(f=>{const s=foodStatus(f.id,st);h+=`<div class="food ${s==='none'?'':s} ${age<f.min&&s==='none'?'locked':''}" onclick="foodDetail('${f.id}')"><span class="age">${f.min}+</span>${f.al?'<span class="al">A</span>':''}<span class="e">${f.e}</span>${esc(f.name)}</div>`});
+    h+='</div>';
+  });
+  $('fd-groups').innerHTML=h||'<div class="empty">Tidak ada bahan yang cocok.</div>';
+}
+function foodDetail(id){
+  const f=FOOD[id];const st=foodStats();const s=st[id];const status=foodStatus(id,st);const ov=(S.override[S.activeId]||{})[id];
+  const lab={none:'Belum dicoba',tried:'Sudah dicoba',like:'Suka',dislike:'Kurang suka',reaction:'Ada reaksi'};
+  let h=`<h2>${f.e} ${esc(f.name)}</h2><div><span class="pill">${CATS[f.cat]}</span><span class="pill blue">mulai ${f.min} bulan</span>${f.al?`<span class="pill bad">Alergen: ${AL_NAMES[f.al]}</span>`:''}</div>`;
+  h+=`<p>Status: <b>${lab[status]}</b>${ov?' <span class="muted small">(diubah manual)</span>':''}</p>`;
+  if(s)h+=`<p class="muted">Dicatat ${s.n} kali · pertama ${fmtDate(s.first)} · terakhir ${fmtDate(s.last)} · lancar ${s.good}× · ditolak ${s.bad}×</p>`;
+  if(s&&s.symList.length)h+=`<div class="banner bad"><b>Gejala tercatat:</b><br>${s.symList.map(esc).join('<br>')}</div>`;
+  if(f.al)h+=`<div class="banner info">Tips alergen: kenalkan di pagi/siang hari dalam porsi kecil, saat anak sehat, lalu pantau 2–3 hari. Setelah aman, berikan rutin agar toleransinya terjaga.</div>`;
+  h+=`<label class="f">Ubah status manual</label><div class="chips">${['tried','like','dislike','reaction'].map(k=>`<span class="chip ${ov===k?'on':''}" onclick="setOverride('${id}','${k}')">${lab[k]}</span>`).join('')}<span class="chip" onclick="setOverride('${id}',null)">Otomatis</span></div>`;
+  h+=`<div style="height:14px"></div><button class="btn" onclick="closeModal();go('log');pickFood('${id}')">✍️ Catat makan dengan bahan ini</button>`;
+  openModal(h);
+}
+function setOverride(id,v){S.override[S.activeId]=S.override[S.activeId]||{};if(v)S.override[S.activeId][id]=v;else delete S.override[S.activeId][id];save();closeModal();renderFoods();toast('Status diperbarui')}
+
+/* ===================== PERTUMBUHAN ===================== */
+function saveGrowth(){
+  const d=$('gr-date').value||today(),w=parseFloat($('gr-w').value),h=parseFloat($('gr-h').value);
+  if(!(w>0&&w<40)){toast('Isi berat badan dalam kg, contoh 7.85');return}
+  S.growth.push({id:uid(),childId:S.activeId,date:d,w,h:h>0?h:null});save();$('gr-w').value='';$('gr-h').value='';toast('Pengukuran tersimpan');renderGrowth();
+}
+function delGrowth(id){if(!confirm('Hapus pengukuran ini?'))return;S.growth=S.growth.filter(x=>x.id!==id);save();renderGrowth()}
+function interp(arr,mo){if(mo<=0)return arr[0];if(mo>=24)return arr[24];const i=Math.floor(mo),t=mo-i;return arr[i]+(arr[i+1]-arr[i])*t}
+function chartSVG(c,g,W){
+  W=W||520;const H=260,pl=34,pr=10,pt=10,pb=28;const ref=WHO[c.sex]||WHO.P;
+  const nowM=ageMonthsFloat(c.dob,today());const pts=g.map(x=>({m:ageMonthsFloat(c.dob,x.date),w:x.w}));
+  let mMin=Math.max(0,Math.floor(Math.min(nowM,...pts.map(p=>p.m))-1));let mMax=Math.min(24,Math.ceil(Math.max(nowM,...pts.map(p=>p.m))+1));
+  if(mMax-mMin<6){mMin=Math.max(0,mMax-6)}if(mMax-mMin<6)mMax=Math.min(24,mMin+6);
+  const ws=[...pts.map(p=>p.w)];for(let m=mMin;m<=mMax;m++){ws.push(ref.m[m],ref.s[m])}
+  const wMin=Math.floor(Math.min(...ws)-.5),wMax=Math.ceil(Math.max(...ws)+.5);
+  const X=m=>pl+(m-mMin)/(mMax-mMin)*(W-pl-pr),Y=w=>pt+(1-(w-wMin)/(wMax-wMin))*(H-pt-pb);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;font-family:inherit">`;
+  for(let w=wMin;w<=wMax;w++){s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(w)}" y2="${Y(w)}" stroke="#f0e4dc"/><text x="${pl-6}" y="${Y(w)+4}" font-size="10" text-anchor="end" fill="#8a7a72">${w}</text>`}
+  for(let m=mMin;m<=mMax;m++){s+=`<text x="${X(m)}" y="${H-10}" font-size="10" text-anchor="middle" fill="#8a7a72">${m}</text>`}
+  s+=`<text x="${W-pr}" y="${H-1}" font-size="9" text-anchor="end" fill="#8a7a72">usia (bulan)</text><text x="2" y="${pt+8}" font-size="9" fill="#8a7a72">kg</text>`;
+  const line=(arr,col,dash)=>{let d='';for(let m=mMin;m<=mMax;m+=.25){d+=(d?'L':'M')+X(m).toFixed(1)+','+Y(interp(arr,m)).toFixed(1)}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="5,4"':''}/>`};
+  s+=line(ref.s,'#e8a0a0',true)+line(ref.m,'#7cbf98',false);
+  s+=`<line x1="${X(nowM)}" x2="${X(nowM)}" y1="${pt}" y2="${H-pb}" stroke="#f2b43c" stroke-dasharray="2,3"/>`;
+  if(pts.length){let d='';pts.forEach(p=>{d+=(d?'L':'M')+X(p.m).toFixed(1)+','+Y(p.w).toFixed(1)});s+=`<path d="${d}" fill="none" stroke="#d96f4f" stroke-width="2.5"/>`;pts.forEach(p=>{s+=`<circle cx="${X(p.m)}" cy="${Y(p.w)}" r="4" fill="#fff" stroke="#d96f4f" stroke-width="2.5"/>`})}
+  return s+'</svg>';
+}
+function growthInsight(c,g){
+  if(!g.length)return '<div class="empty"><div class="e">⚖️</div>Belum ada data. Tambahkan hasil timbang dari posyandu/dokter.</div>';
+  const ref=WHO[c.sex]||WHO.P;const last=g[g.length-1];const mo=ageMonthsFloat(c.dob,last.date);let h='';
+  if(mo<=24){const med=interp(ref.m,mo),low=interp(ref.s,mo);
+    if(last.w<low)h+=`<div class="banner bad">BB terakhir (${last.w} kg) berada <b>di bawah garis −2 SD</b> untuk usianya. Sebaiknya segera konsultasikan ke dokter anak / puskesmas.</div>`;
+    else if(last.w<(low+med)/2)h+=`<div class="banner warn">BB terakhir ${last.w} kg, di antara batas bawah dan median. Pantau kenaikan tiap bulan dan perhatikan asupan protein hewani + lemak.</div>`;
+    else if(last.w<med)h+=`<div class="banner ok">BB terakhir ${last.w} kg, dalam rentang normal (sedikit di bawah perkiraan median WHO ${med.toFixed(1)} kg). Terus pantau kenaikannya tiap bulan.</div>`;
+    else h+=`<div class="banner ok">BB terakhir ${last.w} kg, di atas perkiraan median WHO untuk usianya (${med.toFixed(1)} kg).</div>`;}
+  if(g.length>=2){const p=g[g.length-2];const dd=daysBetween(p.date,last.date);const gain=Math.round((last.w-p.w)*1000);const perM=dd>0?Math.round(gain/dd*30.4):0;
+    h+=`<p class="muted small">Perubahan dari pengukuran sebelumnya: <b style="color:${gain>0?'var(--ok)':'var(--bad)'}">${gain>0?'+':''}${gain} gram</b> dalam ${dd} hari (± ${perM} g/bulan).</p>`;
+    if(g.length>=3){const p2=g[g.length-3];if(last.w<=p.w&&p.w<=p2.w)h+=`<div class="banner bad">BB tidak naik pada 2 pengukuran terakhir berturut-turut. Ini tanda yang perlu diperiksakan ke tenaga kesehatan.</div>`}}
+  return h;
+}
+function renderGrowth(){
+  const c=child();if(!c)return;const g=growth();$('gr-date').value=$('gr-date').value||today();
+  $('gr-chart').innerHTML=chartSVG(c,g);$('gr-insight').innerHTML=growthInsight(c,g);
+  $('gr-list').innerHTML=g.length?'<table class="t"><tr><th>Tanggal</th><th>Usia</th><th>BB</th><th>PB/TB</th><th></th></tr>'+g.slice().reverse().map(x=>{const a=ageExact(c.dob,x.date);return `<tr><td>${fmtDate(x.date)}</td><td>${a.m} bl ${a.d} hr</td><td>${x.w} kg</td><td>${x.h?x.h+' cm':'-'}</td><td><button class="btn ghost sm" onclick="delGrowth('${x.id}')">🗑️</button></td></tr>`}).join('')+'</table>':'<p class="muted">Belum ada pengukuran.</p>';
+}
+
+/* ===================== MENU 7 HARI ===================== */
+chipsSingle('mn-opt',()=>genMenu(true));
+let menuSeed=Date.now();
+function rng(seed){let s=seed%2147483647;if(s<=0)s+=2147483646;return()=>(s=s*16807%2147483647)/2147483647}
+function genMenu(reseed){
+  const c=child();if(!c)return;if(reseed)menuSeed=Date.now();const r=rng(menuSeed);const pick=a=>a[Math.floor(r()*a.length)];
+  const age=ageMonthsAt(c.dob,today());const st=foodStats();const opt=getSingle('mn-opt')||'mix';
+  if(age<6){$('mn-out').innerHTML='<div class="card"><div class="empty"><div class="e">🍼</div>Si kecil belum 6 bulan. Menu akan muncul saat usia MPASI.</div></div>';return}
+  const ok=f=>{const s=foodStatus(f.id,st);return s!=='none'&&s!=='reaction'&&s!=='dislike'&&age>=f.min};
+  const pool=cat=>{const safe=FOODS.filter(f=>f.cat===cat&&ok(f));return safe};
+  const fresh=cat=>FOODS.filter(f=>f.cat===cat&&foodStatus(f.id,st)==='none'&&age>=f.min);
+  // saran bahan baru: 1 per 3 hari (hari 1, 4, 7), prioritas protein hewani & alergen yang belum
+  const newPlan={};let dayN=0;const cand=[...fresh('hewani'),...fresh('sayur'),...fresh('nabati'),...fresh('buah'),...fresh('karbo')];
+  const nwin=newFoodWindow();const off=nwin&&nwin.active?Math.max(0,daysBetween(today(),nwin.until)):0;
+  [off,off+3,off+6].filter(d=>d<7).forEach(d=>{const f=cand.splice(Math.floor(r()*Math.min(cand.length,6)),1)[0];if(f)newPlan[d]=f});
+  const base={karbo:['beras'],hewani:['hatiayam','dadaayam'],sayur:['wortel','labu'],buah:['pisang','alpukat'],lemak:['butter','vco','santan','evoo']};
+  const P=cat=>{const p=pool(cat);return p.length?p:[]};
+  const meals=age<9?['pagi','siang','malam']:['pagi','siang','malam'];
+  const fatsBB=['butter','santan','vco','evoo','keju'];
+  const stg=stageFor(age);
+  let h=`<div class="card"><div class="muted small">Tekstur: ${esc(stg.tex)}<br>Porsi: ${esc(stg.por)}</div></div>`;
+  let warnFew=false;
+  for(let d=0;d<7;d++){
+    const date=addDays(today(),d);const nf=newPlan[d];
+    h+=`<div class="menu-day"><b>${fmtDate(date,true)}</b>`;
+    meals.forEach((slot,i)=>{
+      const k=P('karbo'),hw=P('hewani'),sy=[...P('sayur'),...P('nabati')],lm=P('lemak').filter(f=>['butter','vco','santan','evoo','kanola','keju'].includes(f.id));
+      if(!k.length||!hw.length)warnFew=true;
+      const parts=[];
+      const karbo=k.length?pick(k):null;if(karbo)parts.push(karbo.name);
+      let prot=hw.length?pick(hw):null;
+      if(nf&&i===0&&nf.cat==='hewani'){prot=nf}
+      if(prot)parts.push(prot.name+(prot===nf?' <span class="new">BARU</span>':''));
+      let sv=sy.length?pick(sy):null;
+      if(nf&&i===0&&nf.cat!=='hewani'&&nf.cat!=='buah'&&nf.cat!=='karbo'){sv=nf}
+      if(sv)parts.push(sv.name+(sv===nf?' <span class="new">BARU</span>':''));
+      let fat=null;
+      if(opt==='bb'){const fb=lm.filter(f=>fatsBB.includes(f.id));fat=fb.length?pick(fb):null}else fat=lm.length?pick(lm):null;
+      if(fat)parts.push('+ '+fat.name+(opt==='bb'?' (1–2 sdt)':''));
+      if(opt==='bb'&&prot&&r()<.5){const ex=hw.filter(x=>x!==prot&&['telur','puyuh','hatiayam','hatisapi','sapi','salmon','kembung'].includes(x.id));if(ex.length)parts.push('+ '+pick(ex).name)}
+      h+=`<div class="m">🍽️ <b style="color:var(--ink)">${SLOTS[slot]}:</b> ${parts.length?parts.join(', '):'<span class="muted">tambah bahan yang sudah dicoba dulu</span>'}</div>`;
+      if(i===0){const b=P('buah');let fr=b.length?pick(b):null;if(nf&&nf.cat==='buah')fr=nf;if(nf&&nf.cat==='karbo'&&!b.length)fr=null;if(fr)h+=`<div class="m">🍌 <b style="color:var(--ink)">Selingan:</b> ${fr.name}${fr===nf?' <span class="new">BARU</span>':''}${opt==='bb'&&fr.id!=='alpukat'&&P('buah').some(x=>x.id==='alpukat')?', atau alpukat':''}</div>`}
+    });
+    if(nf&&nf.cat==='karbo')h+=`<div class="m">✨ Coba bahan baru: ${nf.name} <span class="new">BARU</span> (pagi/siang, porsi kecil)</div>`;
+    h+='</div>';
+  }
+  if(warnFew)h=`<div class="banner warn">Bahan yang sudah dicoba masih sedikit, jadi menu belum lengkap. Isi catatan makan dulu, atau tandai bahan yang sudah pernah dicoba di tab <b>Bahan</b> (ketuk bahan → ubah status manual → "Sudah dicoba").</div>`+h;
+  h+=`<p class="muted small">Menu ini contoh kombinasi, bukan resep baku. Sesuaikan tekstur dengan kemampuan si kecil, dan selalu utamakan protein hewani setiap hari.</p>`;
+  $('mn-out').innerHTML=h;
+}
+function printMenu(){const c=child();$('report').innerHTML=`<h2>Menu 7 hari · ${esc(c.name)}</h2>`+$('mn-out').innerHTML;window.print()}
+
+/* ===================== LAPORAN DOKTER ===================== */
+function openReport(){
+  const c=child();const g=growth();const ms=meals();const st=foodStats();const t=today();
+  const last14=ms.filter(x=>daysBetween(x.date,t)<14);const days=new Set(last14.map(x=>x.date)).size;
+  const tried=FOODS.filter(f=>foodStatus(f.id,st)!=='none');
+  const react=FOODS.filter(f=>foodStatus(f.id,st)==='reaction');
+  const ins=insights();
+  let h=`<div class="card"><h2>Laporan MPASI · ${esc(c.name)}</h2><div>Tanggal lahir: ${fmtDate(c.dob)} · Usia: ${ageText(c)} · ${c.sex==='L'?'Laki-laki':'Perempuan'}</div><div class="muted small">Dicetak ${fmtDate(t,true)} dari Jurnal MPASI (catatan orang tua)</div></div>`;
+  h+=`<div class="card"><h2>Pertumbuhan</h2>${g.length?chartSVG(c,g,640):''}<table class="t"><tr><th>Tanggal</th><th>Usia</th><th>BB</th><th>PB/TB</th></tr>${g.map(x=>{const a=ageExact(c.dob,x.date);return `<tr><td>${fmtDate(x.date)}</td><td>${a.m} bl ${a.d} hr</td><td>${x.w} kg</td><td>${x.h?x.h+' cm':'-'}</td></tr>`}).join('')||'<tr><td colspan=4>Belum ada data</td></tr>'}</table></div>`;
+  h+=`<div class="card"><h2>Pola makan 14 hari terakhir</h2><p>${last14.length} catatan dalam ${days} hari (rata-rata ${days?(last14.length/days).toFixed(1):0} kali/hari). Lahap: ${last14.filter(x=>x.reaction==='lahap').length} · Biasa: ${last14.filter(x=>x.reaction==='biasa').length} · Pilih-pilih: ${last14.filter(x=>x.reaction==='pilih').length} · GTM/menolak: ${last14.filter(x=>x.reaction==='gtm').length}</p>
+  ${ins.liked.length?'<p><b>Disukai:</b> '+ins.liked.slice(0,10).map(x=>x.f.name).join(', ')+'</p>':''}${ins.rejected.length?'<p><b>Sering ditolak:</b> '+ins.rejected.slice(0,10).map(x=>x.f.name).join(', ')+'</p>':''}</div>`;
+  h+=`<div class="card"><h2>Bahan & alergen</h2><p><b>${tried.length}</b> bahan sudah dikenalkan.</p><p><b>Alergen yang sudah dikenalkan:</b> ${[...new Set(tried.filter(f=>f.al).map(f=>AL_NAMES[f.al].split(' (')[0]))].join(', ')||'-'}</p>
+  ${react.length?'<p><b style="color:#b33a3a">Dicurigai menimbulkan reaksi:</b></p>'+react.map(f=>`<div>• ${f.name}${st[f.id]&&st[f.id].symList.length?': '+st[f.id].symList.join('; '):''}</div>`).join(''):'<p>Tidak ada reaksi tercatat.</p>'}
+  <p class="muted small">Daftar bahan: ${tried.map(f=>f.name).join(', ')||'-'}</p></div>`;
+  const sym=ms.filter(x=>(x.symptoms||[]).length).slice(-15);
+  if(sym.length)h+=`<div class="card"><h2>Catatan gejala</h2><table class="t"><tr><th>Tanggal</th><th>Menu</th><th>Gejala</th></tr>${sym.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.menu)}</td><td>${x.symptoms.map(s=>SYM[s]).join(', ')}</td></tr>`).join('')}</table></div>`;
+  h+=`<div class="card"><h2>Pertanyaan untuk dokter</h2><div style="height:70px;border-bottom:1px dashed #ccc"></div><div style="height:70px;border-bottom:1px dashed #ccc"></div></div>`;
+  $('report').innerHTML=h;
+  openModal(`<h2>🩺 Laporan untuk dokter</h2><p>Laporan berisi grafik BB, pola makan 14 hari, daftar bahan & alergen, serta catatan gejala.</p><p class="muted small">Tekan tombol di bawah, lalu pilih <b>Simpan sebagai PDF</b> atau printer. Di HP: menu Bagikan → Cetak.</p><button class="btn" onclick="closeModal();setTimeout(()=>window.print(),300)">🖨️ Cetak / Simpan PDF</button><div style="height:8px"></div><button class="btn ghost" onclick="closeModal()">Tutup</button>`);
+}
+
+/* ===================== LAINNYA ===================== */
+function showSub(k){
+  const c=child();let h='';
+  if(k==='guide'){
+    const m=ageMonthsAt(c.dob,today());
+    h='<div class="card"><h2>📏 Panduan tekstur & porsi</h2><p class="muted">Ringkasan umum rekomendasi WHO/IDAI. Ikuti arahan dokter bila berbeda.</p>';
+    STAGES.slice(0,4).forEach(s=>{const cur=m>=s.from&&m<s.to;h+=`<div class="menu-day" style="${cur?'border-color:var(--pri);background:var(--pri-l)':''}"><b>${s.name}</b>${cur?' <span class="pill">usia si kecil</span>':''}<div class="m">🥣 <b>Tekstur:</b> ${s.tex}</div><div class="m">🍽️ <b>Frekuensi:</b> ${s.freq}</div><div class="m">🥄 <b>Porsi:</b> ${s.por}</div>${s.tips.map(t=>`<div class="m muted">• ${t}</div>`).join('')}</div>`});
+    h+='<h3>Prinsip menu lengkap</h3><div class="m">Setiap makan utama usahakan ada: <b>karbohidrat</b> + <b>protein hewani</b> + sayur/kacang + <b>lemak tambahan</b>. Protein hewani adalah yang paling penting untuk mencegah BB seret.</div>';
+    h+='<h3>Hindari</h3><div class="m muted">Madu (sebelum 12 bulan), susu sapi sebagai minuman (sebelum 12 bulan), makanan bulat kecil yang bisa membuat tersedak (anggur utuh, kacang utuh), teh/kopi, minuman manis.</div></div>';
+  }
+  if(k==='gtm')h=renderGtm();
+  if(k==='children'){
+    h='<div class="card"><h2>👶 Profil anak</h2>';
+    S.children.forEach(x=>{h+=`<div class="menu-day"><b>${esc(x.name)}</b> ${x.id===S.activeId?'<span class="pill ok">aktif</span>':''}<div class="muted small">Lahir ${fmtDate(x.dob)} · ${x.sex==='L'?'Laki-laki':'Perempuan'} · ${ageText(x)}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sec sm" onclick="editChild('${x.id}')">Ubah</button>${x.id!==S.activeId?`<button class="btn sec sm" onclick="S.activeId='${x.id}';save();go('home')">Jadikan aktif</button>`:''}<button class="btn ghost sm" onclick="delChild('${x.id}')">Hapus</button></div></div>`});
+    h+='<button class="btn" onclick="go(\'onboard\')">+ Tambah anak</button></div>';
+  }
+  if(k==='backup'){
+    const lb=S.settings.lastBackup;
+    h=`<div class="card"><h2>💾 Cadangan data</h2><div class="banner warn">Semua data tersimpan di browser HP ini. Data bisa <b>hilang</b> jika: ganti HP, hapus riwayat/cache browser, atau pakai mode penyamaran. Backup minimal seminggu sekali.</div>
+    <p>Backup terakhir: <b>${lb?fmtDate(new Date(lb-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),true):'belum pernah'}</b></p>
+    <button class="btn" onclick="downloadBackup()">⬇️ Unduh file cadangan</button><div style="height:8px"></div>
+    <button class="btn sec" onclick="document.getElementById('restoreFile').click()">⬆️ Pulihkan dari file cadangan</button>
+    <p class="muted small">Simpan file cadangan (.json) di Google Drive atau kirim ke WhatsApp sendiri. Untuk pindah HP: unduh cadangan di HP lama → buka Jurnal MPASI di HP baru → Pulihkan.</p>
+    <h3>Statistik</h3><p class="muted small">${S.children.length} anak · ${S.meals.length} catatan makan · ${S.growth.length} pengukuran</p>
+    <div style="height:8px"></div><button class="btn ghost" onclick="resetAll()">Hapus semua data</button></div>`;
+  }
+  if(k==='help'){
+    h=`<div class="card"><h2>📖 Cara pakai</h2>
+    <div class="list-item"><div class="dot" style="background:var(--pri)"></div><div><b>1. Catat setiap kali makan</b> (cukup 20 detik): pilih bahan, berapa habis, reaksi si kecil, dan gejala bila ada.</div></div>
+    <div class="list-item"><div class="dot" style="background:var(--pri)"></div><div><b>2. Kenalkan 1 bahan baru tiap 3 hari.</b> Aplikasi otomatis mengingatkan masa pantau dan menandai alergen.</div></div>
+    <div class="list-item"><div class="dot" style="background:var(--pri)"></div><div><b>3. Masukkan BB tiap bulan</b> dari posyandu/dokter untuk melihat grafik dan kenaikannya.</div></div>
+    <div class="list-item"><div class="dot" style="background:var(--pri)"></div><div><b>4. Setelah 7 hari,</b> buka <b>Detektif GTM</b> untuk melihat pola: bahan favorit, bahan yang ditolak, dan waktu makan terbaik.</div></div>
+    <div class="list-item"><div class="dot" style="background:var(--pri)"></div><div><b>5. Pakai Menu 7 hari</b> untuk ide masak yang sudah aman, dan <b>Laporan dokter</b> saat kontrol.</div></div>
+    <div class="list-item"><div class="dot" style="background:var(--pri)"></div><div><b>6. Pasang di layar utama:</b> buka menu browser → "Tambahkan ke layar utama" agar terasa seperti aplikasi.</div></div>
+    <h3>Catatan penting</h3><p class="muted small">Jurnal MPASI adalah alat bantu pencatatan untuk orang tua, bukan alat diagnosis dan bukan pengganti saran dokter/tenaga kesehatan. Panduan tekstur, porsi, dan grafik berat badan bersifat umum (mengacu rekomendasi WHO/IDAI). Selalu ikuti arahan dokter anak Anda. Data tidak dikirim ke server mana pun.</p></div>`;
+  }
+  $('more-sub').innerHTML=h;setTimeout(()=>$('more-sub').scrollIntoView({behavior:'smooth'}),50);
+}
+function editChild(id){
+  const x=S.children.find(c=>c.id===id);
+  openModal(`<h2>Ubah data anak</h2><label class="f">Nama</label><input type="text" id="ec-name" value="${esc(x.name)}"><label class="f">Tanggal lahir</label><input type="date" id="ec-dob" value="${x.dob}">
+  <label class="f">Jenis kelamin</label><select id="ec-sex"><option value="P" ${x.sex==='P'?'selected':''}>Perempuan</option><option value="L" ${x.sex==='L'?'selected':''}>Laki-laki</option></select>
+  <div style="height:12px"></div><button class="btn" onclick="(function(){const n=$('ec-name').value.trim(),d=$('ec-dob').value;if(!n||!d){toast('Lengkapi data');return}x=S.children.find(c=>c.id==='${id}');x.name=n;x.dob=d;x.sex=$('ec-sex').value;save();closeModal();render();showSub('children');toast('Tersimpan')})()">Simpan</button>`);
+}
+function delChild(id){
+  const x=S.children.find(c=>c.id===id);if(!confirm('Hapus '+x.name+' beserta SEMUA catatannya? Tidak bisa dibatalkan.'))return;
+  S.children=S.children.filter(c=>c.id!==id);S.meals=S.meals.filter(m=>m.childId!==id);S.growth=S.growth.filter(g=>g.childId!==id);delete S.override[id];
+  if(S.activeId===id)S.activeId=S.children[0]?S.children[0].id:null;save();toast('Dihapus');go(S.activeId?'more':'onboard');if(S.activeId)showSub('children');
+}
+function downloadBackup(){
+  S.settings.lastBackup=Date.now();save();
+  const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='jurnal-mpasi-backup-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  toast('File cadangan diunduh');if(PAGE==='more')showSub('backup');
+}
+function restoreBackup(inp){
+  const f=inp.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||!Array.isArray(d.children)||!Array.isArray(d.meals))throw 0;
+    if(S.children.length&&!confirm('Data di HP ini akan diganti dengan isi file cadangan. Lanjutkan?'))return;
+    S=Object.assign(blank(),d);if(!S.activeId&&S.children[0])S.activeId=S.children[0].id;save();toast('Data berhasil dipulihkan');go('home')}
+    catch(e){toast('File cadangan tidak valid')}inp.value=''};
+  rd.readAsText(f);
+}
+function resetAll(){if(!confirm('Hapus SEMUA data di HP ini? Pastikan sudah backup.'))return;if(!confirm('Yakin? Tindakan ini tidak bisa dibatalkan.'))return;localStorage.removeItem(KEY);S=blank();go('onboard')}
+
+/* ===================== START ===================== */
+resetLogForm();
+$('gr-date').value=today();
+go(child()?'home':'onboard');
+</script>
+</body>
+</html>
