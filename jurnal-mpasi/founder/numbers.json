@@ -1,0 +1,22 @@
+{
+  "business": "Jurnal MPASI (web app + 4 bonus PDF, dijual lewat iklan Meta ke LP Scalev)",
+  "unit": "penjualan",
+  "price": 99000,
+  "variable": [
+    {"label": "Biaya iklan per penjualan (CPA Ads Manager Rp60.000 + PPN 11% atas belanja iklan Meta) - ESTIMASI skenario dasar", "cost": 66600},
+    {"label": "Potongan Scalev + payment gateway (~5%, angka dari penjual, belum dicek)", "cost": 4950},
+    {"label": "Cadangan refund/komplain (2% omzet) - ESTIMASI", "cost": 1980}
+  ],
+  "fixed_monthly": [
+    {"label": "Langganan tools AI/desain untuk konten iklan - ESTIMASI", "cost": 300000},
+    {"label": "Domain (Rp180.000/tahun) - ESTIMASI", "cost": 15000},
+    {"label": "Hosting statis (Cloudflare Pages/Netlify gratis; Vercel Hobby tidak untuk komersial)", "cost": 0}
+  ],
+  "startup": [
+    {"label": "Domain tahun pertama - ESTIMASI", "cost": 180000},
+    {"label": "Uji kreatif sebelum skala (belanja iklan yang tidak menghasilkan penjualan) - ESTIMASI", "cost": 300000}
+  ],
+  "days_per_month": 30,
+  "plan_per_day": 4,
+  "ramp_per_day": [1, 2, 3, 3, 4, 4, 4, 4, 3, 3, 3, 3]
+}

@@ -1,0 +1,137 @@
+{
+ "business": "Jurnal MPASI: web app pencatat MPASI + 4 bonus PDF, Rp99.000 sekali bayar, dijual lewat iklan Meta ke landing page",
+ "seed": 2026,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 0,
+ "passes": 20,
+ "buy_rate": 0.0,
+ "by_segment": [
+  [
+   "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+   8,
+   0.0
+  ],
+  [
+   "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+   8,
+   0.0
+  ],
+  [
+   "Keluarga menengah atas, pendapatan rumah tangga sekitar Rp15-30 juta per bulan",
+   4,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Pengikut dokter/ahli gizi",
+   3,
+   0.0
+  ],
+  [
+   "Pemburu promo",
+   4,
+   0.0
+  ],
+  [
+   "Skeptis produk online",
+   3,
+   0.0
+  ],
+  [
+   "Sudah punya cara sendiri",
+   3,
+   0.0
+  ],
+  [
+   "Pembeli impulsif dari iklan",
+   3,
+   0.0
+  ],
+  [
+   "Tanya grup dulu",
+   4,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$93,906,000 to $166,039,000",
+   7,
+   0.0
+  ],
+  [
+   "under $93,906,000",
+   6,
+   0.0
+  ],
+  [
+   "$166,039,000 and up",
+   7,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "trust",
+   17,
+   [
+    "Saya cuma percaya info MPASI dari dokter anak atau ahli gizi, ini akun parenting tanpa nama pembuat dan belum ada testimoni sama sekali. Rp99 ribu itu lumayan buat uang belanja kami, mending saya catat di notes HP sambil ikutin saran DSA.",
+    "Penjualnya akun parenting tanpa nama, nggak jelas ada dokter atau ahli gizi di baliknya, belum ada testimoni juga. Anak saya GTM-nya karena tumbuh gigi, jadi nyatet makan seminggu nggak bakal nyelesaiin masalah, mending saya tanya DSA langsung."
+   ],
+   [
+    "P001",
+    "P003"
+   ]
+  ],
+  [
+   "need",
+   2,
+   [
+    "Anak saya GTM karena lagi tumbuh gigi, saya sudah tahu penyebabnya, jadi nyatet tiap makan selama 7 hari nggak bakal ngubah apa-apa. Uang belanja bulanan juga ketat, Rp99 ribu mending buat popok atau bubur instan pas ada voucher.",
+    "Anakku GTM jelas karena lagi tumbuh gigi, jadi nyatet 7 hari nggak bakal kasih jawaban baru, nanti juga lewat sendiri. Bonus panduan GTM sama menu BB naik sih sempat bikin tergoda, tapi Rp99 ribu buat ebook dari akun tanpa nama dan tanpa testimoni, aku tahan dulu."
+   ],
+   [
+    "P007",
+    "P019"
+   ]
+  ],
+  [
+   "price",
+   1,
+   [
+    "Rp99 ribu buat aplikasi catatan makan tuh mahal buat aku, mending buat beli bahan MPASI atau popok. Nyatat makan anak bisa pakai catatan HP atau aplikasi gratis di Play Store, resep MPASI juga banyak gratis di Instagram dan YouTube."
+   ],
+   [
+    "P002"
+   ]
+  ]
+ ],
+ "why_yes": [],
+ "flip": [
+  "Kalau aplikasinya disusun atau direview dokter anak/ahli gizi yang namanya jelas dan saya kenal dari IG, plus ada testimoni ibu lain dan bisa coba gratis dulu beberapa hari.",
+  "Ada testimoni ibu-ibu beneran (kalau bisa video di TikTok) plus bisa dicoba gratis dulu beberapa hari, dan harganya promo di bawah Rp50 ribu atau bisa dibeli lewat Shopee pakai voucher.",
+  "Kalau aplikasinya dibuat atau direview dokter anak atau ahli gizi yang saya kenal dari IG, dan dokternya sendiri yang merekomendasikan.",
+  "Kalau ada nama pembuatnya yang jelas (misalnya ahli gizi atau dokter anak), testimoni ibu-ibu asli yang anaknya BB-nya naik, dan aku bisa coba gratis dulu beberapa hari sebelum bayar.",
+  "Kalau jelas dibuat atau direview ahli gizi/dokter anak, ada testimoni ibu lain yang BB anaknya naik, dan ada coba gratis beberapa hari dulu sebelum bayar.",
+  "Ada nama ahli gizi atau dokter anak yang menyusun atau mereview, plus beberapa testimoni ibu-ibu asli yang anaknya mulai lahap. Kalau ada itu dan lagi promo, aku langsung checkout.",
+  "Kalau GTM-nya tetap lanjut setelah giginya keluar dan berat badan anak mulai seret, ditambah ada versi gratis buat dicoba atau dijual di Shopee dengan voucher dan ulasan pembeli asli.",
+  "Ada nama ahli gizi atau dokter anak yang ikut menyusun, plus ada ibu-ibu di grup MPASI-ku yang sudah pakai dan bilang beneran membantu anaknya mau makan lagi.",
+  "Ada ibu-ibu di grup MPASI atau review TikTok yang cerita pakai 7 hari terus beneran ketemu pola makannya anak, plus jelas siapa pembuatnya (misalnya ditinjau ahli gizi atau DSA) dan ada coba gratis dulu.",
+  "Ada nama ahli gizi atau dokter anak yang jelas ikut nyusun, plus testimoni ibu-ibu beneran, dan ada versi coba gratis dulu beberapa hari.",
+  "Ada ibu-ibu di grup WA/FB MPASI yang sudah pakai dan cerita GTM anaknya membaik, plus bisa coba gratis beberapa hari dulu sebelum bayar.",
+  "Ada nama dan wajah pembuatnya yang jelas, idealnya ahli gizi atau DSA yang ikut review, plus bisa coba gratis dulu beberapa hari dan ada ulasan ibu-ibu beneran.",
+  "Ada ibu-ibu di grup atau review TikTok yang beneran pakai dan bilang polanya kelihatan, plus bisa dicoba gratis beberapa hari dan bisa diisi bareng pengasuh dari HP lain.",
+  "Ada testimoni ibu-ibu beneran yang BB anaknya naik setelah pakai, plus bisa coba gratis beberapa hari dulu atau ada garansi uang kembali yang jelas dan admin WA yang bisa dihubungi.",
+  "Ada dokter anak atau ahli gizi bernama jelas yang mereview isinya, ditambah ulasan asli dari ibu-ibu di grup MPASI yang sudah pakai dan bisa coba gratis dulu beberapa hari.",
+  "Kalau jelas dibuat atau direview dokter anak atau ahli gizi (nama dan STR-nya ada), plus ada testimoni ibu lain yang BB anaknya naik, dan bisa dibeli lewat Shopee/TikTok Shop pakai voucher.",
+  "Ada nama dan wajah pembuat yang jelas, idealnya ahli gizi atau dokter anak yang ikut menyusun, plus versi coba gratis beberapa hari biar aku lihat sendiri polanya beneran berguna sebelum bayar.",
+  "Ada versi coba gratis 7 hari biar aku bisa lihat sendiri polanya beneran kepakai, plus pembuatnya jelas (misal ada ahli gizi atau DSA) dan ada ibu-ibu di grup WA MPASI-ku yang sudah pakai dan merekomendasikan.",
+  "Kalau harganya promo di bawah Rp50 ribu dan ada testimoni ibu-ibu lain yang anaknya GTM terus bisa lahap lagi, mungkin aku langsung checkout malam itu juga.",
+  "Ada ibu-ibu di grup WA MPASI yang sudah pakai dan cerita hasilnya, plus bisa coba gratis dulu beberapa hari, dan dijual di Shopee/TikTok Shop biar bisa pakai voucher dan ada perlindungan pembeli."
+ ],
+ "purchases_first_month_per_buyer": null,
+ "price_answers": 20
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurnal MPASI · Catat 7 Hari, Ketahuan Kenapa Si Kecil Menolak Makan</title>
+<meta name="description" content="Aplikasi pencatat MPASI di HP: lacak bahan, alergen, berat badan, dan pola GTM si kecil. Plus 120 resep MPASI per tahap.">
+<style>
+/* GANTI link checkout Scalev di semua tombol: cari CHECKOUT_URL */
+:root{--bg:#fff8f3;--ink:#3b2f2a;--muted:#7d6d65;--pri:#f28c6b;--pri-d:#d96f4f;--pri-l:#ffe7dd;--ok:#4caf7d;--ok-l:#e3f5ea;--bad:#e25d5d;--bad-l:#fde6e6;--line:#f0e4dc;--warn-l:#fff3d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
+.w{max-width:560px;margin:0 auto;padding:0 18px}
+section{padding:36px 0}
+h1{font-size:27px;line-height:1.25;margin:10px 0 12px}
+h2{font-size:22px;line-height:1.3;margin:0 0 14px;text-align:center}
+.lead{font-size:17px;color:var(--muted)}
+.tag{display:inline-block;background:var(--pri-l);color:var(--pri-d);font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
+.cta{display:block;text-align:center;background:var(--pri);color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:17px;border-radius:14px;box-shadow:0 6px 18px rgba(242,140,107,.35);margin:18px 0 8px}
+.cta small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.note{text-align:center;font-size:13px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
+.pain{display:flex;gap:12px;align-items:flex-start}
+.pain .e{font-size:28px}
+.alt{background:#fff}
+/* mockup HP */
+.phone{width:270px;margin:22px auto 6px;border:10px solid #2d2420;border-radius:36px;background:var(--bg);padding:12px 10px;box-shadow:0 18px 40px rgba(60,30,15,.25);font-size:11px}
+.ph-hero{background:linear-gradient(135deg,#f28c6b,#f7b267);color:#fff;border-radius:12px;padding:10px;margin-bottom:8px}
+.ph-hero b{font-size:14px;display:block}
+.ph-card{background:#fff;border-radius:10px;padding:8px;margin-bottom:7px;border:1px solid var(--line)}
+.ph-row{display:flex;gap:5px}
+.ph-stat{flex:1;background:var(--pri-l);border-radius:8px;text-align:center;padding:5px}
+.ph-stat b{display:block;font-size:14px}
+.pl{display:inline-block;padding:2px 7px;border-radius:99px;font-size:10px;margin:2px 2px 0 0}
+.pl.ok{background:var(--ok-l);color:#2e7d55}.pl.no{background:var(--warn-l);color:#9a6a00}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:4px}.bar div{height:100%;width:38%;background:var(--ok)}
+table.cmp{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+table.cmp th,table.cmp td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{background:var(--pri-l);text-align:left}
+td.x{color:#b33a3a}td.v{color:#2e7d55;font-weight:600}
+.feat{display:flex;gap:12px;margin-bottom:14px}
+.feat .i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--pri-l);display:grid;place-items:center;font-size:22px}
+.feat b{display:block}
+.feat span{color:var(--muted);font-size:14px}
+.steps{counter-reset:s}
+.step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.step:before{counter-increment:s;content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;display:grid;place-items:center}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+ul.chk li:before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:900}
+ul.no li:before{content:"✕";color:var(--bad)}
+.jp{background:linear-gradient(180deg,#fff,#fff3ee);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stack .r{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.stack .r span:last-child{white-space:nowrap;color:var(--muted)}
+.price{text-align:center;margin-top:16px}
+.price s{color:var(--muted);font-size:18px}
+.price b{display:block;font-size:40px;color:var(--pri-d);line-height:1.1}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.disc{font-size:12px;color:var(--muted);text-align:center;padding:20px 0 40px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 18px;z-index:9}
+.sticky .cta{margin:0;padding:13px;font-size:16px}
+body{padding-bottom:84px}
+</style>
+</head>
+<body>
+
+<!-- 1. HOOK -->
+<section style="padding-top:26px">
+ <div class="w">
+  <span class="tag">Untuk Bunda dengan bayi 6–18 bulan</span>
+  <h1>Sudah capek masak MPASI, si kecil cuma makan 3 suap lalu tutup mulut?</h1>
+  <p class="lead">Masalahnya sering bukan di resepnya. Bunda cuma belum punya <b>catatan</b> yang memperlihatkan pola: bahan apa yang ia suka, jam berapa ia paling lahap, dan tekstur mana yang bikin ia menolak.</p>
+  <p class="lead"><b>Jurnal MPASI</b> adalah aplikasi di HP untuk mencatat makan si kecil dalam 20 detik, lalu menunjukkan polanya.</p>
+
+  <div class="phone">
+   <div class="ph-hero"><span>Alya · 7 bulan 20 hari</span><b>Tahap 1 · 6–8 bulan</b>Bubur kental, 2–3× makan + selingan</div>
+   <div class="ph-card"><b>Hari ini</b><div class="ph-row" style="margin-top:5px"><div class="ph-stat"><b>3</b>makan</div><div class="ph-stat"><b>2</b>lahap</div><div class="ph-stat"><b>1</b>GTM</div></div></div>
+   <div class="ph-card"><b>🧩 Pola si kecil</b><div>Paling disukai:</div><span class="pl ok">🍗 Hati ayam</span><span class="pl ok">🎃 Labu</span><span class="pl ok">🧈 Butter</span><div style="margin-top:4px">Sering ditolak:</div><span class="pl no">🥬 Bayam</span><span class="pl no">🐟 Salmon</span><div style="margin-top:4px">Paling lahap saat: <b>Pagi</b></div></div>
+   <div class="ph-card"><b>100 bahan pertama</b><div class="bar"><div></div></div><div style="margin-top:3px">38 / 100 sudah dicoba</div></div>
+  </div>
+  <p class="note">Tampilan aplikasi di HP (contoh data)</p>
+
+  <a class="cta" href="CHECKOUT_URL">Ya, Saya Mau Jurnal MPASI<small>Akses selamanya · cukup sekali bayar</small></a>
+ </div>
+</section>
+
+<!-- 2. MASALAH -->
+<section class="alt">
+ <div class="w">
+  <h2>Kalau Bunda mengalami ini, Bunda tidak sendirian</h2>
+  <div class="card pain"><div class="e">😣</div><div><b>Drama GTM tiap jam makan</b><br><span style="color:var(--muted)">Sudah dibujuk, dinyanyikan, digendong keliling rumah, tetap menolak. Ibu stres, anak ikut rewel.</span></div></div>
+  <div class="card pain"><div class="e">⚖️</div><div><b>Berat badan seret, takut ditegur di posyandu</b><br><span style="color:var(--muted)">Tidak tahu apakah porsinya kurang, lemaknya kurang, atau proteinnya kurang.</span></div></div>
+  <div class="card pain"><div class="e">🤔</div><div><b>Bingung bahan apa yang sudah aman</b><br><span style="color:var(--muted)">Muncul ruam, tapi lupa kemarin makan apa saja. Mau kenalkan telur, udang, ikan, tapi takut alergi.</span></div></div>
+  <p style="text-align:center;color:var(--muted)">Ingatan saja tidak cukup. Dalam seminggu ada 20+ kali makan, dan polanya hanya terlihat kalau dicatat.</p>
+ </div>
+</section>
+
+<!-- 3. TANPA VS DENGAN -->
+<section>
+ <div class="w">
+  <h2>Bedanya terasa dalam 7 hari</h2>
+  <table class="cmp">
+   <tr><th>Tanpa jurnal</th><th>Dengan Jurnal MPASI</th></tr>
+   <tr><td class="x">Menebak-nebak kenapa anak menolak</td><td class="v">Terlihat bahan & jam makan yang bikin lahap</td></tr>
+   <tr><td class="x">Lupa bahan mana yang pernah bikin ruam</td><td class="v">Bahan bergejala otomatis ditandai merah</td></tr>
+   <tr><td class="x">Mengenalkan alergen terburu-buru</td><td class="v">Pengingat masa pantau 3 hari tiap bahan baru</td></tr>
+   <tr><td class="x">Bingung mau masak apa besok</td><td class="v">Menu 7 hari dari bahan yang sudah aman</td></tr>
+   <tr><td class="x">Datang ke dokter tanpa data</td><td class="v">Laporan siap cetak: grafik BB, pola makan, alergen</td></tr>
+  </table>
+ </div>
+</section>
+
+<!-- 4. FITUR -->
+<section class="alt">
+ <div class="w">
+  <h2>Isi aplikasinya</h2>
+  <div class="feat"><div class="i">✍️</div><div><b>Catat makan 20 detik</b><span>Pilih bahan, berapa habis, reaksi (lahap/biasa/pilih-pilih/GTM), dan gejala bila ada.</span></div></div>
+  <div class="feat"><div class="i">🥕</div><div><b>Tantangan 100 bahan pertama</b><span>100 bahan lokal (hati ayam, tempe, ikan kembung, daun kelor…) dengan tanda usia minimal dan alergen.</span></div></div>
+  <div class="feat"><div class="i">⏳</div><div><b>Pengingat aturan 3 hari</b><span>Setiap bahan baru dipantau 3 hari sebelum bahan baru berikutnya. Alergen utama dilacak: telur, susu, ikan, seafood, kedelai, kacang, gandum.</span></div></div>
+  <div class="feat"><div class="i">🧩</div><div><b>Detektif GTM</b><span>Analisis otomatis: bahan favorit, bahan yang sering ditolak, waktu makan paling lancar, dan saran yang bisa dicoba.</span></div></div>
+  <div class="feat"><div class="i">📈</div><div><b>Grafik berat & panjang badan</b><span>Dibandingkan dengan acuan WHO 0–24 bulan, termasuk tanda risiko stunting, plus peringatan kalau BB tidak naik 2 kali berturut-turut.</span></div></div>
+  <div class="feat"><div class="i">🍽️</div><div><b>Menu 7 hari otomatis</b><span>Disusun dari bahan yang sudah aman, sesuai usia. Ada mode <b>"Fokus BB naik"</b> dengan lemak & protein tambahan.</span></div></div>
+  <div class="feat"><div class="i">📏</div><div><b>Panduan tekstur & porsi per usia</b><span>Usia si kecil dihitung otomatis, langsung tahu tekstur, frekuensi, dan porsi yang pas.</span></div></div>
+  <div class="feat"><div class="i">🩺</div><div><b>Laporan untuk dokter</b><span>Satu tombol jadi PDF: grafik BB, pola makan 14 hari, alergen, dan catatan gejala.</span></div></div>
+  <div class="feat"><div class="i">👶</div><div><b>Bisa untuk lebih dari 1 anak</b><span>Cocok juga untuk adik berikutnya.</span></div></div>
+ </div>
+</section>
+
+<!-- 5. SUDUT JEPANG -->
+<section>
+ <div class="w">
+  <div class="jp">
+   <h2 style="text-align:left">🇯🇵 Belajar dari cara Jepang mendidik anak makan</h2>
+   <p>Di Jepang, edukasi makan anak (<i>shokuiku</i>) menekankan hal sederhana: <b>jadwal makan teratur, bahan beragam, porsi kecil tapi lengkap, dan tanpa paksaan</b>. Anak dikenalkan banyak rasa sejak dini dan diajak menikmati makan, bukan dikejar-kejar.</p>
+   <p>Jurnal MPASI membantu Bunda menerapkan prinsip yang sama di rumah: tantangan 100 bahan untuk keberagaman, jadwal makan yang tercatat, dan pola yang terlihat sehingga Bunda tidak perlu memaksa.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 6. CARA PAKAI -->
+<section class="alt">
+ <div class="w">
+  <h2>Cara pakainya mudah</h2>
+  <div class="steps">
+   <div class="step"><div><b>Buka link aplikasi di HP</b><br><span style="color:var(--muted)">Tidak perlu install dari Play Store. Tambahkan ke layar utama agar seperti aplikasi biasa.</span></div></div>
+   <div class="step"><div><b>Isi data si kecil, lalu catat tiap makan</b><br><span style="color:var(--muted)">Cukup ketuk-ketuk, sekitar 20 detik per catatan.</span></div></div>
+   <div class="step"><div><b>Setelah 7 hari, lihat polanya</b><br><span style="color:var(--muted)">Buka Detektif GTM dan Menu 7 hari, lalu sesuaikan masakan Bunda.</span></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. UNTUK SIAPA -->
+<section>
+ <div class="w">
+  <h2>Cocok untuk siapa?</h2>
+  <div class="card"><ul class="chk">
+   <li>Bunda yang baru mulai MPASI dan ingin langsung tertata</li>
+   <li>Bunda yang si kecilnya sedang GTM atau pilih-pilih makanan</li>
+   <li>Bunda yang khawatir BB anak seret</li>
+   <li>Bunda yang ingin mengenalkan alergen dengan aman dan tercatat</li>
+   <li>Ayah, nenek, atau pengasuh yang ikut menyuapi (bisa pakai di HP yang sama)</li>
+  </ul></div>
+  <div class="card"><b>Kurang cocok untuk:</b><ul class="chk no">
+   <li>Yang mencari pengganti pemeriksaan dokter. Aplikasi ini alat catat, bukan alat diagnosis.</li>
+  </ul></div>
+ </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="alt">
+ <div class="w">
+  <h2>Pertanyaan yang sering ditanyakan</h2>
+  <details><summary>Apakah perlu install aplikasi?</summary><p>Tidak. Jurnal MPASI dibuka lewat browser HP (Chrome/Safari) dari link yang Bunda terima setelah pembelian. Bisa ditambahkan ke layar utama seperti aplikasi.</p></details>
+  <details><summary>Apakah data si kecil aman?</summary><p>Data hanya tersimpan di HP Bunda sendiri, tidak dikirim ke server mana pun. Tidak perlu daftar akun atau email.</p></details>
+  <details><summary>Kalau ganti HP, datanya hilang?</summary><p>Tidak, selama Bunda membuat cadangan. Ada tombol "Unduh file cadangan" dan "Pulihkan" untuk memindahkan data ke HP baru. Aplikasi juga mengingatkan kalau sudah lama belum backup.</p></details>
+  <details><summary>Butuh internet?</summary><p>Hanya untuk membuka link pertama kali. Pencatatan tidak butuh kuota besar.</p></details>
+  <details><summary>Apakah ada biaya bulanan?</summary><p>Tidak ada. Cukup sekali bayar, dipakai selamanya, termasuk untuk anak berikutnya.</p></details>
+  <details><summary>Apakah ini menggantikan saran dokter?</summary><p>Tidak. Panduan di dalamnya bersifat umum (mengacu rekomendasi WHO/IDAI). Justru laporan dari aplikasi ini membantu Bunda berdiskusi dengan dokter anak dengan data yang lengkap.</p></details>
+ </div>
+</section>
+
+<!-- 9. VALUE STACK -->
+<section>
+ <div class="w">
+  <h2>Yang Bunda dapatkan</h2>
+  <div class="card stack">
+   <div class="r"><span>📱 Aplikasi Jurnal MPASI (akses selamanya)</span><span>Rp249.000</span></div>
+   <div class="r"><span>🎁 Bonus 1: Ebook 120 Resep MPASI per Tahap (6–24 bulan)</span><span>Rp99.000</span></div>
+   <div class="r"><span>🎁 Bonus 2: Panduan "Lepas dari GTM dalam 14 Hari"</span><span>Rp79.000</span></div>
+   <div class="r"><span>🎁 Bonus 3: Menu Tinggi Lemak & Protein untuk BB Naik</span><span>Rp69.000</span></div>
+   <div class="r"><span>🎁 Bonus 4: Checklist Mengenalkan Alergen dengan Aman</span><span>Rp49.000</span></div>
+   <div class="r" style="border:none"><b>Total nilai</b><b>Rp545.000</b></div>
+  </div>
+  <div class="price"><s>Rp545.000</s><b>Rp99.000</b><span class="note">Sekali bayar · tanpa biaya bulanan</span></div>
+  <a class="cta" href="CHECKOUT_URL">Ambil Jurnal MPASI Sekarang<small>Link aplikasi & bonus langsung dikirim setelah pembayaran</small></a>
+ </div>
+</section>
+
+<!-- 10. PENUTUP -->
+<section class="alt">
+ <div class="w" style="text-align:center">
+  <h2>Masa MPASI hanya sekali</h2>
+  <p class="lead">Kebiasaan makan yang terbentuk sekarang terbawa sampai besar. Mulai catat dari makan berikutnya, dan biarkan polanya yang memberi tahu Bunda harus mulai dari mana.</p>
+  <a class="cta" href="CHECKOUT_URL">Ya, Saya Mau Mulai Hari Ini<small>Rp99.000 · akses selamanya</small></a>
+  <p class="disc">Jurnal MPASI adalah alat bantu pencatatan untuk orang tua, bukan alat diagnosis dan bukan pengganti saran dokter atau tenaga kesehatan. Hasil setiap anak bisa berbeda. Bila anak mengalami gejala alergi berat (bengkak wajah, sesak napas), segera ke fasilitas kesehatan terdekat.</p>
+ </div>
+</section>
+
+<div class="sticky"><div class="w" style="padding:0"><a class="cta" href="CHECKOUT_URL">Ambil Jurnal MPASI · Rp99.000</a></div></div>
+</body>
+</html>

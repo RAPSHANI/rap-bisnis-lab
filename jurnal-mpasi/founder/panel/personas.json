@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Sari",
+  "age": 33,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 93906000,
+  "behaviour": "Pengikut dokter/ahli gizi",
+  "behaviour_how": "Mengikuti akun dokter anak dan ahli gizi di IG, hanya percaya info dari tenaga kesehatan.",
+  "objection": "Harga coret Rp545 ribu kelihatan lebay",
+  "habit": "uang belanja bulanan diatur ketat bersama suami"
+ },
+ {
+  "id": "P002",
+  "name": "Dewi",
+  "age": 35,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 65148000,
+  "behaviour": "Pemburu promo",
+  "behaviour_how": "Belanja kebutuhan bayi di Shopee/TikTok Shop saat ada voucher dan gratis ongkir, membandingkan harga dulu.",
+  "objection": "Rp99 ribu untuk aplikasi? Di Play Store banyak yang gratis",
+  "habit": "kamu rutin belanja kebutuhan bayi di Shopee"
+ },
+ {
+  "id": "P003",
+  "name": "Rina",
+  "age": 35,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 75987000,
+  "behaviour": "Pengikut dokter/ahli gizi",
+  "behaviour_how": "Mengikuti akun dokter anak dan ahli gizi di IG, hanya percaya info dari tenaga kesehatan.",
+  "objection": "Anak saya GTM karena tumbuh gigi, catatan nggak akan mengubah apa-apa",
+  "habit": "uang belanja bulanan diatur ketat bersama suami"
+ },
+ {
+  "id": "P004",
+  "name": "Putri",
+  "age": 32,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 81108000,
+  "behaviour": "Skeptis produk online",
+  "behaviour_how": "Pernah merasa tertipu ebook/kelas online; curiga pada harga coret dan akun tanpa wajah.",
+  "objection": "Resep MPASI bisa cari gratis di IG dan YouTube",
+  "habit": "berat badan anakmu ditandai kuning di posyandu bulan lalu"
+ },
+ {
+  "id": "P005",
+  "name": "Ayu",
+  "age": 28,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 135731000,
+  "behaviour": "Sudah punya cara sendiri",
+  "behaviour_how": "Mencatat di buku KIA, notes HP, atau aplikasi gratis; resep dari YouTube dan IG.",
+  "objection": "Resep MPASI bisa cari gratis di IG dan YouTube",
+  "habit": "berat badan anakmu ditandai kuning di posyandu bulan lalu"
+ },
+ {
+  "id": "P006",
+  "name": "Nisa",
+  "age": 33,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 61953000,
+  "behaviour": "Pembeli impulsif dari iklan",
+  "behaviour_how": "Sering membeli produk digital/ebook yang lewat di feed IG kalau pas sedang pusing dengan masalahnya.",
+  "objection": "Siapa yang bikin? Dokter atau ahli gizi bukan?",
+  "habit": "kamu baru mulai MPASI dan masih bingung urutan bahan"
+ },
+ {
+  "id": "P007",
+  "name": "Fitri",
+  "age": 27,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 174545000,
+  "behaviour": "Pemburu promo",
+  "behaviour_how": "Belanja kebutuhan bayi di Shopee/TikTok Shop saat ada voucher dan gratis ongkir, membandingkan harga dulu.",
+  "objection": "Anak saya GTM karena tumbuh gigi, catatan nggak akan mengubah apa-apa",
+  "habit": "uang belanja bulanan diatur ketat bersama suami"
+ },
+ {
+  "id": "P008",
+  "name": "Wulan",
+  "age": 34,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 62688000,
+  "behaviour": "Tanya grup dulu",
+  "behaviour_how": "Sebelum beli apa pun untuk anak, tanya di grup WhatsApp/Facebook ibu-ibu MPASI atau cari ulasan di TikTok.",
+  "objection": "Siapa yang bikin? Dokter atau ahli gizi bukan?",
+  "habit": "anakmu sudah dua minggu GTM dan kamu mulai stres"
+ },
+ {
+  "id": "P009",
+  "name": "Indah",
+  "age": 27,
+  "segment": "Keluarga menengah atas, pendapatan rumah tangga sekitar Rp15-30 juta per bulan",
+  "income": 273606000,
+  "behaviour": "Tanya grup dulu",
+  "behaviour_how": "Sebelum beli apa pun untuk anak, tanya di grup WhatsApp/Facebook ibu-ibu MPASI atau cari ulasan di TikTok.",
+  "objection": "Resep MPASI bisa cari gratis di IG dan YouTube",
+  "habit": "anakmu sudah dua minggu GTM dan kamu mulai stres"
+ },
+ {
+  "id": "P010",
+  "name": "Rizka",
+  "age": 25,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 94024000,
+  "behaviour": "Sudah punya cara sendiri",
+  "behaviour_how": "Mencatat di buku KIA, notes HP, atau aplikasi gratis; resep dari YouTube dan IG.",
+  "objection": "Siapa yang bikin? Dokter atau ahli gizi bukan?",
+  "habit": "kamu melihat iklan ini saat scroll Instagram malam hari setelah anak tidur"
+ },
+ {
+  "id": "P011",
+  "name": "Mega",
+  "age": 25,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 166039000,
+  "behaviour": "Tanya grup dulu",
+  "behaviour_how": "Sebelum beli apa pun untuk anak, tanya di grup WhatsApp/Facebook ibu-ibu MPASI atau cari ulasan di TikTok.",
+  "objection": "Harga coret Rp545 ribu kelihatan lebay",
+  "habit": "kamu rutin belanja kebutuhan bayi di Shopee"
+ },
+ {
+  "id": "P012",
+  "name": "Laras",
+  "age": 25,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 98149000,
+  "behaviour": "Skeptis produk online",
+  "behaviour_how": "Pernah merasa tertipu ebook/kelas online; curiga pada harga coret dan akun tanpa wajah.",
+  "objection": "Siapa yang bikin? Dokter atau ahli gizi bukan?",
+  "habit": "kamu rutin belanja kebutuhan bayi di Shopee"
+ },
+ {
+  "id": "P013",
+  "name": "Tika",
+  "age": 35,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 121508000,
+  "behaviour": "Tanya grup dulu",
+  "behaviour_how": "Sebelum beli apa pun untuk anak, tanya di grup WhatsApp/Facebook ibu-ibu MPASI atau cari ulasan di TikTok.",
+  "objection": "Saya nggak sempat mencatat setiap kali makan",
+  "habit": "kamu melihat iklan ini saat scroll Instagram malam hari setelah anak tidur"
+ },
+ {
+  "id": "P014",
+  "name": "Nadia",
+  "age": 32,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 175698000,
+  "behaviour": "Pembeli impulsif dari iklan",
+  "behaviour_how": "Sering membeli produk digital/ebook yang lewat di feed IG kalau pas sedang pusing dengan masalahnya.",
+  "objection": "Takut cuma dapat link doang lalu penjualnya hilang",
+  "habit": "berat badan anakmu ditandai kuning di posyandu bulan lalu"
+ },
+ {
+  "id": "P015",
+  "name": "Anisa",
+  "age": 27,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 108927000,
+  "behaviour": "Pengikut dokter/ahli gizi",
+  "behaviour_how": "Mengikuti akun dokter anak dan ahli gizi di IG, hanya percaya info dari tenaga kesehatan.",
+  "objection": "Takut cuma dapat link doang lalu penjualnya hilang",
+  "habit": "kamu ikut dua grup WhatsApp ibu-ibu MPASI"
+ },
+ {
+  "id": "P016",
+  "name": "Yuni",
+  "age": 31,
+  "segment": "Keluarga menengah atas, pendapatan rumah tangga sekitar Rp15-30 juta per bulan",
+  "income": 292202000,
+  "behaviour": "Pemburu promo",
+  "behaviour_how": "Belanja kebutuhan bayi di Shopee/TikTok Shop saat ada voucher dan gratis ongkir, membandingkan harga dulu.",
+  "objection": "Siapa yang bikin? Dokter atau ahli gizi bukan?",
+  "habit": "berat badan anakmu ditandai kuning di posyandu bulan lalu"
+ },
+ {
+  "id": "P017",
+  "name": "Dian",
+  "age": 28,
+  "segment": "Keluarga menengah atas, pendapatan rumah tangga sekitar Rp15-30 juta per bulan",
+  "income": 302130000,
+  "behaviour": "Skeptis produk online",
+  "behaviour_how": "Pernah merasa tertipu ebook/kelas online; curiga pada harga coret dan akun tanpa wajah.",
+  "objection": "Rp99 ribu untuk aplikasi? Di Play Store banyak yang gratis",
+  "habit": "berat badan anakmu ditandai kuning di posyandu bulan lalu"
+ },
+ {
+  "id": "P018",
+  "name": "Lina",
+  "age": 31,
+  "segment": "Keluarga menengah atas, pendapatan rumah tangga sekitar Rp15-30 juta per bulan",
+  "income": 186147000,
+  "behaviour": "Sudah punya cara sendiri",
+  "behaviour_how": "Mencatat di buku KIA, notes HP, atau aplikasi gratis; resep dari YouTube dan IG.",
+  "objection": "Harga coret Rp545 ribu kelihatan lebay",
+  "habit": "kamu ikut dua grup WhatsApp ibu-ibu MPASI"
+ },
+ {
+  "id": "P019",
+  "name": "Ratna",
+  "age": 25,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 150451000,
+  "behaviour": "Pembeli impulsif dari iklan",
+  "behaviour_how": "Sering membeli produk digital/ebook yang lewat di feed IG kalau pas sedang pusing dengan masalahnya.",
+  "objection": "Anak saya GTM karena tumbuh gigi, catatan nggak akan mengubah apa-apa",
+  "habit": "kamu melihat iklan ini saat scroll Instagram malam hari setelah anak tidur"
+ },
+ {
+  "id": "P020",
+  "name": "Vina",
+  "age": 32,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 89669000,
+  "behaviour": "Pemburu promo",
+  "behaviour_how": "Belanja kebutuhan bayi di Shopee/TikTok Shop saat ada voucher dan gratis ongkir, membandingkan harga dulu.",
+  "objection": "Harga coret Rp545 ribu kelihatan lebay",
+  "habit": "kamu ikut dua grup WhatsApp ibu-ibu MPASI"
+ }
+]
