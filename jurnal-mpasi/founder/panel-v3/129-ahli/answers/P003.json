@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Jujur aku lagi pusing banget sama GTM-nya, jadi paling aku cobain dulu yang data contoh gratis itu. Tapi Rp129 ribu buat aplikasi di browser itu berat buatku, mending buat beli bahan MPASI atau vitamin, apalagi resep sama tips GTM banyak gratis di IG dan TikTok.",
+  "objection": "Ini aplikasi lewat browser, bukan dari Play Store, tanpa akun. Kalau HP-ku penuh terus cache kehapus atau ganti HP, catatanku ilang semua nggak? Belum ada testimoni ibu-ibu yang udah beli juga, jadi aku ragu.",
+  "would_change_my_mind": "Ada promo atau voucher sampai sekitar Rp59 ribu, plus testimoni atau video ibu lain yang anaknya GTM terus kebantu, dan penjelasan jelas cara backup data biar nggak hilang.",
+  "price_too_cheap": 15000,
+  "price_cheap": 39000,
+  "price_expensive": 79000,
+  "price_too_expensive": 129000
+}

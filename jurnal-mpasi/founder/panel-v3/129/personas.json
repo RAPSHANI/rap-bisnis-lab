@@ -1,0 +1,112 @@
+[
+ {
+  "id": "P001",
+  "name": "Sari",
+  "age": 31,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 88437000,
+  "behaviour": "Tanya grup dulu",
+  "behaviour_how": "Sebelum beli apa pun untuk anak, tanya di grup WhatsApp/Facebook ibu-ibu MPASI atau cari ulasan di TikTok.",
+  "objection": "Siapa yang bikin? Dokter atau ahli gizi bukan?",
+  "habit": "kamu melihat iklan ini saat scroll Instagram malam hari setelah anak tidur"
+ },
+ {
+  "id": "P002",
+  "name": "Dewi",
+  "age": 35,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 118383000,
+  "behaviour": "Skeptis produk online",
+  "behaviour_how": "Pernah merasa tertipu ebook/kelas online; curiga pada harga coret dan akun tanpa wajah.",
+  "objection": "Siapa yang bikin? Dokter atau ahli gizi bukan?",
+  "habit": "kamu rutin belanja kebutuhan bayi di Shopee"
+ },
+ {
+  "id": "P003",
+  "name": "Rina",
+  "age": 26,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 57340000,
+  "behaviour": "Pemburu promo",
+  "behaviour_how": "Belanja kebutuhan bayi di Shopee/TikTok Shop saat ada voucher dan gratis ongkir, membandingkan harga dulu.",
+  "objection": "Aplikasi di browser, nanti datanya hilang nggak?",
+  "habit": "anakmu sudah dua minggu GTM dan kamu mulai stres"
+ },
+ {
+  "id": "P004",
+  "name": "Putri",
+  "age": 27,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 69571000,
+  "behaviour": "Pembeli impulsif dari iklan",
+  "behaviour_how": "Sering membeli produk digital/ebook yang lewat di feed IG kalau pas sedang pusing dengan masalahnya.",
+  "objection": "Kok lebih mahal dari ebook MPASI yang Rp35 ribuan?",
+  "habit": "kamu melihat iklan ini saat scroll Instagram malam hari setelah anak tidur"
+ },
+ {
+  "id": "P005",
+  "name": "Ayu",
+  "age": 25,
+  "segment": "Keluarga menengah atas, pendapatan rumah tangga sekitar Rp15-30 juta per bulan",
+  "income": 261221000,
+  "behaviour": "Pengikut dokter/ahli gizi",
+  "behaviour_how": "Mengikuti akun dokter anak dan ahli gizi di IG, hanya percaya info dari tenaga kesehatan.",
+  "objection": "Takut cuma dapat link doang lalu penjualnya hilang",
+  "habit": "uang belanja bulanan diatur ketat bersama suami"
+ },
+ {
+  "id": "P006",
+  "name": "Nisa",
+  "age": 26,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 147251000,
+  "behaviour": "Pembeli impulsif dari iklan",
+  "behaviour_how": "Sering membeli produk digital/ebook yang lewat di feed IG kalau pas sedang pusing dengan masalahnya.",
+  "objection": "Resep MPASI bisa cari gratis di IG dan YouTube",
+  "habit": "kamu ikut dua grup WhatsApp ibu-ibu MPASI"
+ },
+ {
+  "id": "P007",
+  "name": "Fitri",
+  "age": 26,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 148170000,
+  "behaviour": "Pemburu promo",
+  "behaviour_how": "Belanja kebutuhan bayi di Shopee/TikTok Shop saat ada voucher dan gratis ongkir, membandingkan harga dulu.",
+  "objection": "Aplikasi di browser, nanti datanya hilang nggak?",
+  "habit": "berat badan anakmu ditandai kuning di posyandu bulan lalu"
+ },
+ {
+  "id": "P008",
+  "name": "Wulan",
+  "age": 29,
+  "segment": "Keluarga menengah atas, pendapatan rumah tangga sekitar Rp15-30 juta per bulan",
+  "income": 300326000,
+  "behaviour": "Tanya grup dulu",
+  "behaviour_how": "Sebelum beli apa pun untuk anak, tanya di grup WhatsApp/Facebook ibu-ibu MPASI atau cari ulasan di TikTok.",
+  "objection": "Anak saya GTM karena tumbuh gigi, catatan nggak akan mengubah apa-apa",
+  "habit": "kamu rutin belanja kebutuhan bayi di Shopee"
+ },
+ {
+  "id": "P009",
+  "name": "Indah",
+  "age": 27,
+  "segment": "Ibu bekerja, pendapatan rumah tangga sekitar Rp8-15 juta per bulan",
+  "income": 96431000,
+  "behaviour": "Pengikut dokter/ahli gizi",
+  "behaviour_how": "Mengikuti akun dokter anak dan ahli gizi di IG, hanya percaya info dari tenaga kesehatan.",
+  "objection": "Anak saya GTM karena tumbuh gigi, catatan nggak akan mengubah apa-apa",
+  "habit": "berat badan anakmu ditandai kuning di posyandu bulan lalu"
+ },
+ {
+  "id": "P010",
+  "name": "Rizka",
+  "age": 34,
+  "segment": "Ibu rumah tangga, pendapatan rumah tangga sekitar Rp4-8 juta per bulan",
+  "income": 84937000,
+  "behaviour": "Sudah punya cara sendiri",
+  "behaviour_how": "Mencatat di buku KIA, notes HP, atau aplikasi gratis; resep dari YouTube dan IG.",
+  "objection": "Aplikasi di browser, nanti datanya hilang nggak?",
+  "habit": "anakmu sudah dua minggu GTM dan kamu mulai stres"
+ }
+]

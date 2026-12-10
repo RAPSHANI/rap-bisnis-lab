@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Anak saya lagi GTM karena tumbuh gigi, yang saya butuhkan itu arahan dari DSA atau ahli gizi soal berat badannya yang kuning di KMS, bukan aplikasi catatan. Penjualnya akun parenting tanpa nama, nggak jelas ada tenaga kesehatan di baliknya atau nggak, jadi saya nggak mau bayar.",
+  "objection": "Siapa yang bikin? Protokol GTM 14 hari, grafik WHO, peringatan gejala darurat itu kalau bukan dari dokter atau ahli gizi saya nggak berani ikutin, takut malah salah buat anak saya.",
+  "would_change_my_mind": "Kalau ada dokter anak atau ahli gizi bernama jelas (yang saya follow atau bisa saya cek STR-nya) yang menyusun atau merekomendasikan, dan dokter saya bilang laporan PDF-nya memang berguna waktu kontrol.",
+  "price_too_cheap": 15000,
+  "price_cheap": 35000,
+  "price_expensive": 75000,
+  "price_too_expensive": 150000
+}

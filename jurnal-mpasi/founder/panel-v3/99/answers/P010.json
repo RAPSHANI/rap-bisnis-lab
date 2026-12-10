@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Lagi pusing banget sama GTM, jadi aku mungkin coba yang data contoh gratisnya. Tapi bayar 99 ribu ke akun IG yang nggak jelas siapa pembuatnya, belum ada testimoni, dan datanya cuma di browser HP, aku belum berani. Mending aku catat di notes HP dulu sambil nyontek resep dari YouTube.",
+  "objection": "Datanya disimpan di browser, kalau HP-ku ke-reset atau cache kehapus, catatan berminggu-minggu bisa hilang. Terus penjualnya anonim, kalau minta uang kembali nanti dibalas nggak?",
+  "would_change_my_mind": "Ada testimoni ibu-ibu beneran yang anaknya GTM terus kebantu, plus jelas siapa pembuatnya (misal ada ahli gizi atau dokter anak yang ikut), dan harganya turun ke sekitar 49 ribu.",
+  "price_too_cheap": 15000,
+  "price_cheap": 35000,
+  "price_expensive": 75000,
+  "price_too_expensive": 120000
+}

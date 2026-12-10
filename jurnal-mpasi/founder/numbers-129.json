@@ -1,0 +1,63 @@
+{
+  "business": "Jurnal MPASI v3 Rp129.000 (app + resep + daftar belanja + kartu alergi + bonus PDF. ditinjau ahli gizi)",
+  "unit": "penjualan",
+  "price": 129000,
+  "variable": [
+    {
+      "label": "Biaya iklan per penjualan (CPA Ads Manager Rp75.000 + PPN 11%) - ESTIMASI: CVR LP turun ~20-33% karena harga naik",
+      "cost": 83250
+    },
+    {
+      "label": "Potongan Scalev + payment gateway (~5%, belum dicek)",
+      "cost": 6450
+    },
+    {
+      "label": "Cadangan refund/komplain (2% omzet) - ESTIMASI",
+      "cost": 2580
+    }
+  ],
+  "fixed_monthly": [
+    {
+      "label": "Langganan tools AI/desain untuk konten iklan - ESTIMASI",
+      "cost": 300000
+    },
+    {
+      "label": "Domain (Rp180.000/tahun) - ESTIMASI",
+      "cost": 15000
+    },
+    {
+      "label": "Hosting statis (Cloudflare Pages/Netlify gratis; Vercel Hobby tidak untuk komersial)",
+      "cost": 0
+    }
+  ],
+  "startup": [
+    {
+      "label": "Domain tahun pertama - ESTIMASI",
+      "cost": 180000
+    },
+    {
+      "label": "Uji kreatif sebelum skala (belanja iklan yang tidak menghasilkan penjualan) - ESTIMASI",
+      "cost": 300000
+    },
+    {
+      "label": "Fee peninjau ahli gizi (review isi app, 50 resep, 4 bonus, izin nama tampil) - ESTIMASI, minta penawaran",
+      "cost": 2000000
+    }
+  ],
+  "days_per_month": 30,
+  "plan_per_day": 4,
+  "ramp_per_day": [
+    1,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3
+  ]
+}

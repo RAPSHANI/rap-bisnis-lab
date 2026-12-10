@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Lagi pusing banget sama GTM-nya, jadi aku pasti coba yang data contoh gratis dulu. Tapi Rp129 ribu buat aplikasi itu kemahalan buatku, segitu bisa buat beli bahan MPASI seminggu lebih, mending aku catat di notes HP atau cari aplikasi gratis dulu.",
+  "objection": "Harganya berat buat aplikasi yang nggak dari Play Store, penjualnya juga nggak jelas siapa dan belum ada testimoni ibu lain. Terus datanya cuma di HP, kalau HP rusak atau ke-reset nanti catatanku hilang semua nggak?",
+  "would_change_my_mind": "Kalau ada promo atau voucher sampai sekitar Rp49 ribu, ditambah testimoni ibu-ibu yang anaknya beneran lepas dari GTM setelah pakai ini.",
+  "price_too_cheap": 10000,
+  "price_cheap": 35000,
+  "price_expensive": 69000,
+  "price_too_expensive": 100000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Aku cuma percaya info MPASI dari dokter anak atau ahli gizi, sedangkan ini dari akun parenting yang nggak jelas siapa pembuatnya dan belum ada testimoni sama sekali. Mungkin aku coba data contohnya yang gratis, tapi buat bayar Rp129 ribu dari uang belanja yang udah diatur sama suami, belum dulu.",
+  "objection": "Siapa yang nyusun resep, menu, sama peringatan alerginya? Kalau bukan dokter atau ahli gizi, aku nggak berani ngikutin. Terus takutnya udah bayar cuma dapat link, penjualnya hilang, garansinya juga nggak bisa ditagih.",
+  "would_change_my_mind": "Ada nama dokter anak atau ahli gizi yang jelas (ada STR-nya) yang mereview isinya, ditambah testimoni ibu-ibu beneran yang udah pakai.",
+  "price_too_cheap": 25000,
+  "price_cheap": 59000,
+  "price_expensive": 99000,
+  "price_too_expensive": 150000
+}

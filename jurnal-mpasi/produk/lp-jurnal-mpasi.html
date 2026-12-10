@@ -6,7 +6,7 @@
 <title>Jurnal MPASI · Catat 7 Hari, Ketahuan Kenapa Si Kecil Menolak Makan</title>
 <meta name="description" content="Aplikasi pencatat MPASI di HP: lacak bahan, alergen, berat badan, dan pola GTM si kecil. Plus 120 resep MPASI per tahap.">
 <style>
-/* GANTI link checkout Scalev di semua tombol: cari CHECKOUT_URL */
+/* GANTI sebelum tayang: CHECKOUT_URL (checkout Scalev), DEMO_URL (link app + ?demo), WA_ADMIN (nomor admin, format 62812xxxx) */
 :root{--bg:#fff8f3;--ink:#3b2f2a;--muted:#7d6d65;--pri:#f28c6b;--pri-d:#d96f4f;--pri-l:#ffe7dd;--ok:#4caf7d;--ok-l:#e3f5ea;--bad:#e25d5d;--bad-l:#fde6e6;--line:#f0e4dc;--warn-l:#fff3d6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;font-size:16px}
@@ -59,6 +59,9 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 summary{font-weight:700;cursor:pointer}
 details p{margin:10px 0 0;color:var(--muted);font-size:15px}
 .disc{font-size:12px;color:var(--muted);text-align:center;padding:20px 0 40px}
+.cta.sec{background:#fff;color:var(--pri-d);border:2px solid var(--pri);box-shadow:none;font-size:16px;padding:13px}
+.guar{display:flex;gap:14px;align-items:center;background:var(--ok-l);border:1px solid #b6e3c8;border-radius:18px;padding:16px}
+.guar .e{font-size:40px}
 .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 18px;z-index:9}
 .sticky .cta{margin:0;padding:13px;font-size:16px}
 body{padding-bottom:84px}
@@ -82,7 +85,9 @@ body{padding-bottom:84px}
   </div>
   <p class="note">Tampilan aplikasi di HP (contoh data)</p>
 
-  <a class="cta" href="CHECKOUT_URL">Ya, Saya Mau Jurnal MPASI<small>Akses selamanya · cukup sekali bayar</small></a>
+  <a class="cta sec" href="DEMO_URL" target="_blank">👀 Coba dulu dengan data contoh (gratis)</a>
+  <p class="note">Langsung terbuka di HP, tanpa daftar. Lihat sendiri isinya sebelum membeli.</p>
+  <a class="cta" href="CHECKOUT_URL">Ya, Saya Mau Jurnal MPASI<small>Sekali bayar · garansi 7 hari uang kembali</small></a>
  </div>
 </section>
 
@@ -172,29 +177,37 @@ body{padding-bottom:84px}
 <section class="alt">
  <div class="w">
   <h2>Pertanyaan yang sering ditanyakan</h2>
-  <details><summary>Apakah perlu install aplikasi?</summary><p>Tidak. Jurnal MPASI dibuka lewat browser HP (Chrome/Safari) dari link yang Bunda terima setelah pembelian. Bisa ditambahkan ke layar utama seperti aplikasi.</p></details>
-  <details><summary>Apakah data si kecil aman?</summary><p>Data hanya tersimpan di HP Bunda sendiri, tidak dikirim ke server mana pun. Tidak perlu daftar akun atau email.</p></details>
-  <details><summary>Kalau ganti HP, datanya hilang?</summary><p>Tidak, selama Bunda membuat cadangan. Ada tombol "Unduh file cadangan" dan "Pulihkan" untuk memindahkan data ke HP baru. Aplikasi juga mengingatkan kalau sudah lama belum backup.</p></details>
-  <details><summary>Butuh internet?</summary><p>Hanya untuk membuka link pertama kali. Pencatatan tidak butuh kuota besar.</p></details>
+  <details><summary>Bagaimana saya menerima produknya?</summary><p>Setelah pembayaran, link aplikasi dan file bonus dikirim otomatis ke WhatsApp dan email Bunda dalam ±5 menit. Kalau belum masuk, hubungi admin di WhatsApp (nomor ada di bawah halaman ini).</p></details>
+  <details><summary>Boleh coba dulu sebelum beli?</summary><p>Boleh. Tekan tombol "Coba dulu dengan data contoh" di atas. Aplikasi terbuka dengan data bayi contoh, jadi Bunda bisa melihat semua fitur. Data contoh direset setiap dibuka.</p></details>
+  <details><summary>Anak saya GTM karena tumbuh gigi, apakah masih perlu?</summary><p>GTM karena gigi biasanya lewat dalam beberapa hari. Kalau GTM lebih dari 2 minggu, atau berat badan ikut seret, catatan makan membantu Bunda dan dokter melihat penyebab lain, seperti tekstur, jadwal, atau bahan tertentu.</p></details>
+  <details><summary>Apakah perlu install aplikasi?</summary><p>Tidak perlu dari Play Store. Buka link di Chrome (Android) atau Safari (iPhone), lalu pilih "Tambahkan ke layar utama". Setelah itu Jurnal MPASI muncul sebagai ikon seperti aplikasi biasa.</p></details>
+  <details><summary>Butuh internet?</summary><p>Hanya saat pertama kali dibuka. Setelah itu aplikasi tetap bisa dipakai tanpa sinyal.</p></details>
+  <details><summary>Apakah data si kecil aman?</summary><p>Data hanya tersimpan di HP Bunda sendiri, tidak dikirim ke server mana pun. Tidak perlu daftar akun.</p></details>
+  <details><summary>Kalau ganti HP, datanya hilang?</summary><p>Tidak, selama Bunda membuat cadangan. Ada tombol "Unduh file cadangan" dan "Pulihkan" untuk pindah ke HP baru, dan aplikasi mengingatkan kalau sudah lama belum backup. Pengguna iPhone: wajib "Tambahkan ke layar utama" agar data tidak dibersihkan otomatis oleh Safari.</p></details>
+  <details><summary>Pengasuh atau nenek bisa ikut mencatat?</summary><p>Bisa memakai HP yang sama. Kalau tidak memungkinkan, gunakan bonus Lembar Catatan cetak: pengasuh cukup mencentang di kertas, lalu Bunda memindahkannya ke aplikasi malam hari (±2 menit).</p></details>
   <details><summary>Apakah ada biaya bulanan?</summary><p>Tidak ada. Cukup sekali bayar, dipakai selamanya, termasuk untuk anak berikutnya.</p></details>
   <details><summary>Apakah ini menggantikan saran dokter?</summary><p>Tidak. Panduan di dalamnya bersifat umum (mengacu rekomendasi WHO/IDAI). Justru laporan dari aplikasi ini membantu Bunda berdiskusi dengan dokter anak dengan data yang lengkap.</p></details>
  </div>
 </section>
 
-<!-- 9. VALUE STACK -->
+<!-- 9. PENAWARAN -->
 <section>
  <div class="w">
   <h2>Yang Bunda dapatkan</h2>
-  <div class="card stack">
-   <div class="r"><span>📱 Aplikasi Jurnal MPASI (akses selamanya)</span><span>Rp249.000</span></div>
-   <div class="r"><span>🎁 Bonus 1: Ebook 120 Resep MPASI per Tahap (6–24 bulan)</span><span>Rp99.000</span></div>
-   <div class="r"><span>🎁 Bonus 2: Panduan "Lepas dari GTM dalam 14 Hari"</span><span>Rp79.000</span></div>
-   <div class="r"><span>🎁 Bonus 3: Menu Tinggi Lemak & Protein untuk BB Naik</span><span>Rp69.000</span></div>
-   <div class="r"><span>🎁 Bonus 4: Checklist Mengenalkan Alergen dengan Aman</span><span>Rp49.000</span></div>
-   <div class="r" style="border:none"><b>Total nilai</b><b>Rp545.000</b></div>
-  </div>
-  <div class="price"><s>Rp545.000</s><b>Rp99.000</b><span class="note">Sekali bayar · tanpa biaya bulanan</span></div>
-  <a class="cta" href="CHECKOUT_URL">Ambil Jurnal MPASI Sekarang<small>Link aplikasi & bonus langsung dikirim setelah pembayaran</small></a>
+  <div class="card"><ul class="chk">
+   <li><b>Aplikasi Jurnal MPASI</b>, akses selamanya, untuk semua anak Bunda</li>
+   <li><b>Bonus 1:</b> Ebook 50 Resep MPASI per Tahap (6–24 bulan), dengan label resep "BB naik"</li>
+   <li><b>Bonus 2:</b> Checklist Mengenalkan Alergen dengan Aman (siap cetak)</li>
+   <li><b>Bonus 3:</b> Protokol 14 Hari Menghadapi GTM</li>
+   <li><b>Bonus 4:</b> Lembar Catatan Makan untuk Pengasuh/Nenek (siap cetak)</li>
+  </ul></div>
+  <!-- DITINJAU OLEH: aktifkan HANYA setelah ada peninjau sungguhan yang setuju namanya ditampilkan.
+  <div class="card" style="text-align:center"><b>Isi ditinjau oleh</b><br>NAMA, S.Gz. · Ahli Gizi · STR: NOMOR</div>
+  -->
+  <div class="price"><b>Rp99.000</b><span class="note">Sekali bayar · tanpa biaya bulanan · lebih murah dari satu kali konsultasi</span></div>
+  <div class="guar" style="margin-top:16px"><div class="e">🛡️</div><div><b>Garansi 7 hari uang kembali</b><br><span style="color:var(--muted);font-size:14px">Kalau dalam 7 hari Bunda merasa Jurnal MPASI tidak membantu, hubungi admin dan uang Bunda kami kembalikan penuh. Tanpa banyak pertanyaan.</span></div></div>
+  <a class="cta" href="CHECKOUT_URL">Ambil Jurnal MPASI Sekarang<small>Link aplikasi & bonus dikirim ke WA dan email ±5 menit</small></a>
+  <a class="cta sec" href="DEMO_URL" target="_blank">👀 Masih ragu? Coba data contoh dulu</a>
  </div>
 </section>
 
@@ -203,7 +216,8 @@ body{padding-bottom:84px}
  <div class="w" style="text-align:center">
   <h2>Masa MPASI hanya sekali</h2>
   <p class="lead">Kebiasaan makan yang terbentuk sekarang terbawa sampai besar. Mulai catat dari makan berikutnya, dan biarkan polanya yang memberi tahu Bunda harus mulai dari mana.</p>
-  <a class="cta" href="CHECKOUT_URL">Ya, Saya Mau Mulai Hari Ini<small>Rp99.000 · akses selamanya</small></a>
+  <a class="cta" href="CHECKOUT_URL">Ya, Saya Mau Mulai Hari Ini<small>Rp99.000 · garansi 7 hari uang kembali</small></a>
+  <p class="note">Butuh bantuan? <a href="https://wa.me/WA_ADMIN" style="color:var(--pri-d);font-weight:700">Chat admin di WhatsApp</a></p>
   <p class="disc">Jurnal MPASI adalah alat bantu pencatatan untuk orang tua, bukan alat diagnosis dan bukan pengganti saran dokter atau tenaga kesehatan. Hasil setiap anak bisa berbeda. Bila anak mengalami gejala alergi berat (bengkak wajah, sesak napas), segera ke fasilitas kesehatan terdekat.</p>
  </div>
 </section>
